@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamlet Hot Seat</title>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #f4ead5;
+            --parchment-dark: #e8d5b0;
+            --parchment-shadow: #c9a96e;
+            --ink: #2a1f0e;
+            --ink-faded: #5c4a2a;
+            --red-wax: #8b1a1a;
+            --gold: #b8860b;
+            --gold-light: #d4a017;
+            --blue-ink: #1a3a5c;
+            --green-ink: #1a4a2a;
+            --purple-ink: #4a1a6a;
+            --teal-ink: #1a5a5a;
+            --orange-ink: #7a3a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #1a0f05;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, #2d1a08 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, #1a0a02 0%, transparent 60%);
+            font-family: 'Crimson Pro', serif;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--ink);
+        }
+
+        .page { max-width: 780px; margin: 0 auto; position: relative; }
+
+        .panel {
+            background: var(--parchment);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, #fff8e7 0%, transparent 65%),
+                repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(180,140,80,0.07) 28px, rgba(180,140,80,0.07) 29px);
+            border: 2px solid var(--parchment-shadow);
+            border-radius: 4px;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.65), inset 0 0 50px rgba(180,140,60,0.1);
+            position: relative;
+        }
+
+        /* ══ LANDING ══ */
+        #landingScreen { padding: 48px 52px 44px; text-align: center; }
+
+        .landing-ornament { font-family: 'IM Fell English', serif; font-size: 1.6em; color: var(--parchment-shadow); letter-spacing: 0.3em; margin-bottom: 10px; }
+        .landing-title { font-family: 'IM Fell English', serif; font-size: 3.2em; color: var(--ink); line-height: 1; margin-bottom: 6px; text-shadow: 1px 1px 0 rgba(180,140,60,0.35); }
+        .landing-subtitle { font-style: italic; color: var(--ink-faded); font-size: 1.15em; margin-bottom: 32px; }
+        .divider { border: none; border-top: 1px solid var(--parchment-shadow); margin: 28px 0; opacity: 0.5; }
+        .directions-heading { font-family: 'IM Fell English', serif; font-size: 1.25em; color: var(--ink); margin-bottom: 18px; }
+
+        .directions-list { text-align: left; list-style: none; margin: 0 auto 28px; max-width: 540px; display: flex; flex-direction: column; gap: 13px; }
+        .directions-list li { display: flex; align-items: flex-start; gap: 14px; font-size: 1.05em; color: var(--ink-faded); line-height: 1.55; }
+        .step-num { font-family: 'IM Fell English', serif; font-size: 1.3em; color: var(--parchment-shadow); line-height: 1; flex-shrink: 0; width: 22px; text-align: right; }
+        .directions-list strong { color: var(--ink); font-weight: 600; }
+
+        .card-types-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px;
+        }
+        .type-pill {
+            font-size: 0.82em; letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 5px 13px; border-radius: 20px; font-weight: 600;
+        }
+        .type-pill.plot   { background: rgba(26,58,92,0.1);   color: var(--blue-ink);   border: 1px solid rgba(26,58,92,0.25); }
+        .type-pill.vocab  { background: rgba(26,74,42,0.1);   color: var(--green-ink);  border: 1px solid rgba(26,74,42,0.25); }
+        .type-pill.disc   { background: rgba(139,26,26,0.1);  color: var(--red-wax);    border: 1px solid rgba(139,26,26,0.22); }
+        .type-pill.mc     { background: rgba(74,26,106,0.1);  color: var(--purple-ink); border: 1px solid rgba(74,26,106,0.22); }
+        .type-pill.emoji  { background: rgba(26,90,90,0.1);   color: var(--teal-ink);   border: 1px solid rgba(26,90,90,0.22); }
+        .type-pill.trans  { background: rgba(122,58,10,0.1);  color: var(--orange-ink); border: 1px solid rgba(122,58,10,0.22); }
+        .type-pill.draw   { background: rgba(139,26,26,0.08); color: #6a1a6a;           border: 1px solid rgba(139,26,139,0.22); }
+
+        .resume-notice { background: rgba(184,134,11,0.1); border: 1px solid rgba(184,134,11,0.35); border-radius: 4px; padding: 12px 20px; margin-bottom: 24px; font-size: 0.98em; color: var(--ink-faded); }
+        .resume-notice strong { color: var(--ink); }
+
+        .btn-main { font-family: 'IM Fell English', serif; font-size: 1.3em; padding: 15px 52px; background: var(--ink); color: var(--parchment); border: 2px solid var(--gold); border-radius: 3px; cursor: pointer; letter-spacing: 0.04em; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 3px 14px rgba(0,0,0,0.5); }
+        .btn-main:hover { background: #3d2e14; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.6); }
+        .btn-reset { font-family: 'Crimson Pro', serif; font-size: 0.88em; background: none; border: 1px solid var(--parchment-shadow); color: var(--ink-faded); padding: 6px 18px; border-radius: 3px; cursor: pointer; margin-top: 14px; transition: all 0.2s; display: block; margin-left: auto; margin-right: auto; }
+        .btn-reset:hover { background: rgba(0,0,0,0.06); color: var(--ink); }
+
+        /* ══ GAME SCREEN ══ */
+        #gameScreen { display: none; }
+
+        .game-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px 16px; border-bottom: 1px solid rgba(180,140,60,0.35); flex-wrap: wrap; gap: 10px; }
+        .game-title-small { font-family: 'IM Fell English', serif; font-size: 1.3em; color: var(--ink); }
+        .progress-wrap { display: flex; align-items: center; gap: 10px; }
+        .progress-text { font-size: 0.9em; color: var(--ink-faded); font-style: italic; white-space: nowrap; }
+        .progress-track { width: 110px; height: 6px; background: rgba(180,140,60,0.2); border-radius: 10px; overflow: hidden; border: 1px solid rgba(180,140,60,0.3); }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 10px; transition: width 0.4s ease; }
+        .btn-home { font-family: 'Crimson Pro', serif; font-size: 0.88em; background: none; border: 1px solid var(--parchment-shadow); color: var(--ink-faded); padding: 5px 14px; border-radius: 3px; cursor: pointer; transition: all 0.2s; }
+        .btn-home:hover { background: rgba(0,0,0,0.06); color: var(--ink); }
+
+        /* Stack area */
+        .stack-area { padding: 36px 48px 28px; min-height: 320px; display: flex; flex-direction: column; align-items: center; }
+        .stack-shadow { position: relative; width: 100%; max-width: 620px; }
+        .stack-shadow::after { content: ''; position: absolute; left: 50%; background: var(--parchment-dark); border: 1px solid var(--parchment-shadow); border-radius: 4px; width: calc(100% - 24px); height: 100%; transform: translateX(-50%) rotate(2.5deg); top: 5px; z-index: 0; opacity: 0.6; }
+        .stack-shadow::before { content: ''; position: absolute; left: 50%; background: var(--parchment-dark); border: 1px solid var(--parchment-shadow); border-radius: 4px; width: calc(100% - 16px); height: 100%; transform: translateX(-50%) rotate(-1.5deg); top: 3px; z-index: 0; opacity: 0.45; }
+
+        .active-card { position: relative; z-index: 1; width: 100%; background: var(--parchment); background-image: radial-gradient(ellipse at 30% 20%, #fff9ec 0%, transparent 55%); border: 2px solid var(--parchment-shadow); border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,0.4); overflow: hidden; }
+
+        .card-top-band { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 12px; border-bottom: 1px dashed rgba(180,140,60,0.35); }
+
+        .card-badge { font-size: 0.78em; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 11px; border-radius: 20px; font-weight: 600; }
+        .card-badge.plot   { background: rgba(26,58,92,0.1);   color: var(--blue-ink);   border: 1px solid rgba(26,58,92,0.25); }
+        .card-badge.vocab  { background: rgba(26,74,42,0.1);   color: var(--green-ink);  border: 1px solid rgba(26,74,42,0.25); }
+        .card-badge.disc   { background: rgba(139,26,26,0.1);  color: var(--red-wax);    border: 1px solid rgba(139,26,26,0.22); }
+        .card-badge.mc     { background: rgba(74,26,106,0.1);  color: var(--purple-ink); border: 1px solid rgba(74,26,106,0.22); }
+        .card-badge.emoji  { background: rgba(26,90,90,0.1);   color: var(--teal-ink);   border: 1px solid rgba(26,90,90,0.22); }
+        .card-badge.trans  { background: rgba(122,58,10,0.1);  color: var(--orange-ink); border: 1px solid rgba(122,58,10,0.22); }
+        .card-badge.draw   { background: rgba(139,26,139,0.08); color: #6a1a6a;          border: 1px solid rgba(139,26,139,0.22); }
+
+        .card-count-label { font-family: 'IM Fell English', serif; font-size: 0.88em; color: var(--parchment-shadow); }
+        .card-question-text { font-family: 'IM Fell English', serif; font-size: 1.2em; line-height: 1.55; color: var(--ink); padding: 20px 24px 4px; }
+
+        /* MC options */
+        .mc-options { padding: 14px 24px 6px; display: flex; flex-direction: column; gap: 8px; }
+        .mc-option {
+            display: flex; align-items: flex-start; gap: 10px;
+            background: rgba(180,140,60,0.06); border: 1px solid rgba(180,140,60,0.25);
+            border-radius: 4px; padding: 10px 14px; cursor: pointer;
+            transition: background 0.15s, border-color 0.15s; font-size: 1em; line-height: 1.45; color: var(--ink);
+        }
+        .mc-option:hover { background: rgba(180,140,60,0.14); border-color: rgba(180,140,60,0.5); }
+        .mc-option.correct { background: rgba(26,74,42,0.12); border-color: var(--green-ink); }
+        .mc-option.wrong   { background: rgba(139,26,26,0.08); border-color: rgba(139,26,26,0.4); opacity: 0.7; }
+        .mc-letter { font-family: 'IM Fell English', serif; font-size: 1em; color: var(--parchment-shadow); flex-shrink: 0; width: 18px; }
+
+        /* Emoji display */
+        .emoji-display { font-size: 2.2em; padding: 18px 24px 6px; letter-spacing: 0.1em; text-align: center; }
+
+        /* Drawing card */
+        .draw-box { margin: 16px 24px; border: 2px dashed rgba(180,140,60,0.5); border-radius: 6px; min-height: 140px; background: rgba(255,252,240,0.6); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--parchment-shadow); font-style: italic; font-size: 1em; padding: 16px; }
+        .draw-timer { font-family: 'IM Fell English', serif; font-size: 2.4em; color: var(--red-wax); }
+        .btn-draw-start { font-family: 'Crimson Pro', serif; font-size: 1em; padding: 8px 24px; background: var(--ink); color: var(--parchment); border: 1px solid var(--gold); border-radius: 3px; cursor: pointer; transition: all 0.2s; margin-top: 6px; }
+        .btn-draw-start:hover { background: #3d2e14; }
+        .draw-phase { font-family: 'IM Fell English', serif; font-size: 1.1em; color: var(--ink); margin-bottom: 4px; text-align:center; }
+        .draw-phase-sub { font-size: 0.9em; color: var(--ink-faded); font-style: italic; text-align: center; line-height: 1.5; max-width: 420px; }
+        .vote-section { margin: 0 24px 16px; background: rgba(74,26,106,0.06); border: 1px solid rgba(74,26,106,0.2); border-radius: 6px; padding: 16px 20px; display:none; }
+        .vote-section.visible { display:block; }
+        .vote-heading { font-family: 'IM Fell English', serif; font-size: 1.1em; color: var(--purple-ink); margin-bottom: 6px; }
+        .vote-sub { font-size: 0.9em; color: var(--ink-faded); font-style: italic; margin-bottom: 14px; line-height: 1.5; }
+        .vote-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .vote-btn { font-family: 'Crimson Pro', serif; font-size: 1em; padding: 9px 16px; background: rgba(74,26,106,0.08); border: 1px solid rgba(74,26,106,0.3); color: var(--purple-ink); border-radius: 3px; cursor: pointer; transition: all 0.2s; flex: 1; text-align:center; }
+        .vote-btn:hover { background: rgba(74,26,106,0.18); }
+        .vote-btn.voted { background: var(--purple-ink); color: var(--parchment); border-color: var(--purple-ink); font-weight: 600; cursor:default; }
+        .vote-result { margin-top: 12px; padding: 10px 14px; background: rgba(26,74,42,0.08); border-left: 3px solid var(--green-ink); border-radius: 0 3px 3px 0; font-size: 0.95em; color: var(--ink); line-height: 1.6; display: none; }
+        .vote-result.visible { display: block; }
+
+        /* Translation styles key */
+        .trans-styles { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 24px 10px; }
+        .style-tag { font-size: 0.72em; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; font-weight: 600; background: rgba(122,58,10,0.08); color: var(--orange-ink); border: 1px solid rgba(122,58,10,0.2); }
+
+        /* Controls */
+        .card-controls { display: flex; gap: 12px; justify-content: center; padding: 16px 24px 0; flex-wrap: wrap; }
+        .btn-reveal { font-family: 'Crimson Pro', serif; font-size: 1.05em; padding: 10px 28px; background: rgba(184,134,11,0.12); border: 1px solid var(--gold); color: var(--ink); border-radius: 3px; cursor: pointer; transition: all 0.2s; }
+        .btn-reveal:hover { background: rgba(184,134,11,0.22); }
+        .btn-reveal:disabled { opacity: 0.35; cursor: default; }
+        .btn-next { font-family: 'IM Fell English', serif; font-size: 1.1em; padding: 10px 32px; background: var(--ink); color: var(--parchment); border: 1px solid var(--gold); border-radius: 3px; cursor: pointer; transition: all 0.2s; }
+        .btn-next:hover { background: #3d2e14; }
+        .btn-next:disabled { opacity: 0.35; cursor: default; }
+
+        /* Answer reveal */
+        .answer-reveal { display: none; border-top: 1px solid rgba(180,140,60,0.3); padding: 18px 24px 20px; animation: slideDown 0.25s ease; }
+        .answer-reveal.visible { display: block; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        .answer-label-sm { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--parchment-shadow); margin-bottom: 8px; }
+        .answer-body { font-size: 1.05em; color: var(--ink); line-height: 1.65; }
+        .discuss-block { background: rgba(139,26,26,0.06); border-left: 3px solid var(--red-wax); padding: 11px 16px; margin-top: 14px; border-radius: 0 3px 3px 0; }
+        .discuss-block-label { font-size: 0.75em; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-wax); margin-bottom: 6px; font-weight: 600; }
+        .discuss-block p { font-style: italic; color: var(--ink-faded); font-size: 1em; line-height: 1.5; }
+
+        /* Played cards */
+        .played-section { padding: 0 48px 36px; }
+        .played-heading { font-family: 'Crimson Pro', serif; font-size: 0.8em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--parchment-shadow); margin-bottom: 12px; padding-top: 24px; border-top: 1px solid rgba(180,140,60,0.25); }
+        .played-card { border: 1px solid rgba(180,140,60,0.3); border-radius: 3px; margin-bottom: 8px; overflow: hidden; opacity: 0.75; }
+        .played-card-header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; cursor: pointer; background: rgba(180,140,60,0.05); transition: background 0.15s; }
+        .played-card-header:hover { background: rgba(180,140,60,0.12); }
+        .played-badge { font-size: 0.7em; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; font-weight: 600; flex-shrink: 0; }
+        .played-badge.plot   { background: rgba(26,58,92,0.08);   color: var(--blue-ink);   border: 1px solid rgba(26,58,92,0.2); }
+        .played-badge.vocab  { background: rgba(26,74,42,0.08);   color: var(--green-ink);  border: 1px solid rgba(26,74,42,0.2); }
+        .played-badge.disc   { background: rgba(139,26,26,0.08);  color: var(--red-wax);    border: 1px solid rgba(139,26,26,0.18); }
+        .played-badge.mc     { background: rgba(74,26,106,0.08);  color: var(--purple-ink); border: 1px solid rgba(74,26,106,0.18); }
+        .played-badge.emoji  { background: rgba(26,90,90,0.08);   color: var(--teal-ink);   border: 1px solid rgba(26,90,90,0.18); }
+        .played-badge.trans  { background: rgba(122,58,10,0.08);  color: var(--orange-ink); border: 1px solid rgba(122,58,10,0.18); }
+        .played-badge.draw   { background: rgba(139,26,139,0.06); color: #6a1a6a;           border: 1px solid rgba(139,26,139,0.18); }
+        .played-q { font-size: 0.95em; color: var(--ink-faded); flex: 1; line-height: 1.4; }
+        .played-toggle { color: var(--parchment-shadow); font-size: 1em; flex-shrink: 0; transition: transform 0.25s; }
+        .played-card.open .played-toggle { transform: rotate(180deg); }
+        .played-body { display: none; padding: 12px 16px 14px; background: rgba(255,248,230,0.5); border-top: 1px dashed rgba(180,140,60,0.25); }
+        .played-card.open .played-body { display: block; }
+        .played-answer { font-size: 0.95em; color: var(--ink); line-height: 1.6; }
+        .played-discuss { margin-top: 10px; background: rgba(139,26,26,0.05); border-left: 2px solid var(--red-wax); padding: 8px 12px; font-style: italic; color: var(--ink-faded); font-size: 0.92em; line-height: 1.5; }
+
+        /* Finish */
+        #finishScreen { display: none; text-align: center; padding: 60px 48px; }
+        #finishScreen .ornament { font-size: 2.2em; color: var(--parchment-shadow); margin-bottom: 16px; }
+        #finishScreen h2 { font-family: 'IM Fell English', serif; font-size: 2.2em; color: var(--ink); margin-bottom: 10px; }
+        #finishScreen p { color: var(--ink-faded); font-style: italic; font-size: 1.1em; margin-bottom: 28px; line-height: 1.6; }
+
+        .hidden { display: none !important; }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #1a0f05; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ LANDING ══ -->
+<div id="landingScreen" class="panel">
+    <div class="landing-ornament">❧ &nbsp; ✦ &nbsp; ❧</div>
+    <div class="landing-title">Hamlet Hot Seat</div>
+    <p class="landing-subtitle">Acts I &amp; II · Table Discussion Activity</p>
+    <hr class="divider">
+    <div style="background:rgba(139,26,26,0.07);border:1px solid rgba(139,26,26,0.2);border-radius:4px;padding:16px 22px;margin-bottom:24px;text-align:left;max-width:540px;margin-left:auto;margin-right:auto;">
+        <div style="font-family:'IM Fell English',serif;font-size:1.05em;color:var(--red-wax);margin-bottom:10px;letter-spacing:0.04em;">Before You Start</div>
+        <div style="font-size:0.98em;color:var(--ink);line-height:2;display:grid;grid-template-columns:1.4em 1fr;gap:0 8px;">
+            <span>📋</span><span><strong>Everyone needs:</strong> a small whiteboard, a dry-erase marker &amp; an eraser</span>
+            <span>📖</span><span><strong>Keep handy:</strong> your Hamlet text or class notes for fact-checking</span>
+        </div>
+    </div>
+    <p class="directions-heading">How to Play</p>
+    <ul class="directions-list">
+        <li><span class="step-num">1</span><span>The <strong>first person to finish</strong> their vocab test opens this page and draws the first card.</span></li>
+        <li><span class="step-num">2</span><span>Read the card aloud. For <strong>multiple choice &amp; emoji</strong> cards, debate before clicking. For <strong>discussion</strong> cards, just talk it through.</span></li>
+        <li><span class="step-num">3</span><span>For <strong>✏️ Draw It!</strong> cards — <em>everyone who has finished draws simultaneously</em> on their whiteboard. Start the timer, draw in secret, then <strong>all reveal at the same time</strong> and vote for your favourite.</span></li>
+        <li><span class="step-num">4</span><span>Hit <strong>Reveal</strong> if there's a right answer. <strong>Next Card</strong> when you're done.</span></li>
+        <li><span class="step-num">5</span><span>When a tablemate <strong>finishes their test and joins</strong>, scroll down — all played cards stay visible so they can catch up.</span></li>
+        <li><span class="step-num">6</span><span>Navigate away and come back anytime — <strong>your progress is saved</strong> automatically.</span></li>
+    </ul>
+    <div class="card-types-grid">
+        <span class="type-pill plot">Plot &amp; Characters</span>
+        <span class="type-pill vocab">Language &amp; Vocab</span>
+        <span class="type-pill disc">Discussion</span>
+        <span class="type-pill mc">Multiple Choice</span>
+        <span class="type-pill emoji">Emoji Decoder</span>
+        <span class="type-pill trans">Translation Challenge</span>
+        <span class="type-pill draw">✏️ Draw It!</span>
+    </div>
+    <div id="resumeNotice" class="resume-notice hidden">
+        ✦ &nbsp; You've already started — <strong id="resumeCount"></strong>. Your progress is saved.
+    </div>
+    <button class="btn-main" onclick="startGame()" id="startBtn">Draw the First Card</button>
+    <button class="btn-reset" onclick="confirmReset()">Start fresh / reset progress</button>
+</div>
+
+<!-- ══ GAME SCREEN ══ -->
+<div id="gameScreen" class="panel">
+    <div class="game-header">
+        <span class="game-title-small">Hamlet Hot Seat</span>
+        <div class="progress-wrap">
+            <span class="progress-text" id="progressText">Card 1 of 92</span>
+            <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:1%"></div></div>
+        </div>
+        <button class="btn-home" onclick="goHome()">← Instructions</button>
+    </div>
+
+    <div class="stack-area">
+        <div class="stack-shadow" id="stackShadow">
+            <div class="active-card" id="activeCard">
+                <div class="card-top-band">
+                    <span class="card-badge" id="activeBadge"></span>
+                    <span class="card-count-label" id="activeCount"></span>
+                </div>
+                <div id="cardContent"></div>
+                <div class="card-controls">
+                    <button class="btn-reveal" id="revealBtn" onclick="revealAnswer()">Reveal Answer</button>
+                    <button class="btn-next" id="nextBtn" onclick="nextCard()">Next Card →</button>
+                </div>
+                <div class="answer-reveal" id="answerReveal">
+                    <div class="answer-label-sm" id="answerLabelSm"></div>
+                    <div class="answer-body" id="answerBody"></div>
+                    <div class="discuss-block hidden" id="discussBlock">
+                        <div class="discuss-block-label">🗣 Talk it over</div>
+                        <p id="discussText"></p>
+                    </div>
+                </div>
+                <div style="height:20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="played-section" id="playedSection">
+        <div class="played-heading" id="playedHeading"></div>
+        <div id="playedList"></div>
+    </div>
+</div>
+
+<!-- ══ FINISH ══ -->
+<div id="finishScreen" class="panel">
+    <div class="ornament">❧ ✦ ❧</div>
+    <h2>All Cards Played!</h2>
+    <p>You worked through every card in the deck.<br>Not bad for a group who just finished a vocab test.</p>
+    <button class="btn-main" onclick="goHome()">← Back to Instructions</button>
+</div>
+
+</div><!-- .page -->
+
+<script>
+// ══════════════════════════════════════════════════════
+// CARD DATA  (92 cards total)
+// Types: plot | vocab | disc | mc | emoji | trans | draw
+// MC cards: { type:'mc', q, options:[{letter,text}], correct (letter), answer, discuss }
+// Emoji cards: { type:'emoji', emoji, q, options, correct, answer, discuss }
+// Trans cards: { type:'trans', line, speaker, styles:[{label,text}], correct (letter A-D), answer }
+// Draw cards:  { type:'draw', prompt, hint, seconds }
+// ══════════════════════════════════════════════════════
+const CARDS = [
+
+// ── EXISTING 20: PLOT / VOCAB / DISCUSSION ──────────────────────────────
+{ type:'plot', q:'Who are Rosencrantz and Guildenstern, and why does Claudius summon them to Elsinore?', answer:'They are old school friends of Hamlet. Claudius summons them to spy on Hamlet and find the cause of his strange behaviour.', discuss:'Why do you think Hamlet is suspicious of them almost immediately?' },
+{ type:'vocab', q:'Decode this line using the 5-step method: "Give thy thoughts no tongue, nor any unproportion\'d thought his act."', answer:'"thy" = your. "unproportion\'d" = not thought through. Meaning: Don\'t say everything you think, and don\'t act on any thought that isn\'t fully considered.', discuss:'Is this good advice for a teenager? When might following it backfire?' },
+{ type:'disc', q:'If Hamlet had a group chat, what would his contact name for Claudius be? What about Rosencrantz and Guildenstern? For Horatio?', answer:null, discuss:'Explain your choices — what does each name reveal about the relationship? Back yourself up with something from the text.' },
+{ type:'plot', q:'What does Polonius believe is the real reason for Hamlet\'s madness?', answer:'Polonius thinks Hamlet is lovesick over Ophelia, and that his own order for Ophelia to reject Hamlet\'s letters drove him mad.', discuss:null },
+{ type:'vocab', q:'What does "hath" mean? Use it correctly in a sentence about something that happens in Act 1 or Act 2 Scene 1.', answer:'"hath" = has. E.g. "The ghost hath appeared on the battlements." or "Claudius hath poured poison into the king\'s ear."', discuss:null },
+{ type:'plot', q:'How does Polonius arrange for Claudius to overhear Hamlet\'s conversation with Ophelia?', answer:'Polonius and Claudius plan to hide behind an arras (heavy curtain) while Ophelia "accidentally" meets Hamlet — a setup Polonius proposes at the end of Act 2 Scene 1.', discuss:null },
+{ type:'vocab', q:'Decode Polonius: "Neither a borrower nor a lender be." What two things is he telling Laertes NOT to do?', answer:'Don\'t borrow money from people. Don\'t lend money to people. He argues both habits damage friendships and personal discipline.', discuss:'Does this advice hold up today? What\'s the modern version?' },
+{ type:'disc', q:'Gertrude married Claudius very quickly after King Hamlet\'s death. What are three possible explanations — from innocent to sinister?', answer:null, discuss:'There\'s no definitive answer yet. What clues does Shakespeare plant in Act 1 that hint at each possibility?' },
+{ type:'plot', q:'In Act 2 Scene 1, Ophelia reports that Hamlet came to her room behaving very strangely. What did he do, and what did Polonius conclude?', answer:'Hamlet grabbed her wrist, stared at her face, sighed deeply, and left without speaking. Polonius concluded this proved Hamlet was mad with love for her.', discuss:'Do you think Hamlet was genuinely distressed, or could this have been deliberate? Why?' },
+{ type:'vocab', q:'Decode: "Give every man thy ear, but few thy voice; take each man\'s censure, but reserve thy judgment."', answer:'"censure" = opinion/criticism. Meaning: Listen to everyone, but share your own views with few people — hear criticism, but don\'t rush to judge others.', discuss:null },
+{ type:'disc', q:'Polonius gives Laertes a long list of advice. Which piece would a teenager today MOST likely actually follow? Which would they ignore?', answer:null, discuss:'Consider: "To thine own self be true" / "Neither a borrower nor a lender be" / "Give every man thy ear, but few thy voice." Defend your picks.' },
+{ type:'plot', q:'What does the Ghost tell Hamlet about how King Hamlet died — and what does it say about Gertrude?', answer:'Claudius poured poison into King Hamlet\'s ear while he slept in the orchard. About Gertrude, the Ghost says to leave her to heaven — Hamlet must not harm her.', discuss:null },
+{ type:'vocab', q:'What\'s the difference between "thee/thou" and "ye"? Give one example sentence of each, set in the world of Hamlet.', answer:'"thee/thou" = you (one person). "ye" = you (a group). E.g. "I trust thee, Horatio" vs "Ye are both welcome to Elsinore" (Claudius to R&G).', discuss:null },
+{ type:'disc', q:'Hamlet tells Horatio he will "put an antic disposition on." Does this mean he IS mad, or is he ACTING mad? Does the distinction matter?', answer:null, discuss:'Find one moment in Act 1 or 2.1 where Hamlet seems clearly in control, and one where you genuinely can\'t tell. What does Shakespeare gain by keeping it ambiguous?' },
+{ type:'vocab', q:'Add the missing words Shakespeare dropped: "The serpent that did sting thy father\'s life now wears his crown."', answer:'The Ghost means: "The serpent [that] did sting [away] thy father\'s life now wears his crown." The missing connector is "that" — Claudius, who killed the king, is now king himself.', discuss:null },
+{ type:'disc', q:'The Ghost could be a spirit from heaven, a devil in disguise, or a hallucination. Which do YOU think it is — and why does the answer matter to Hamlet?', answer:null, discuss:'Hamlet explicitly worries about this in Act 2. What would each possibility mean for what he should do next?' },
+{ type:'vocab', q:'Decode this line: "Something is rotten in the state of Denmark." Who says it, and why is it significant beyond the obvious meaning?', answer:'Marcellus says it after seeing the Ghost. Beyond "things are bad," it implies corruption has spread through the whole political body — not just one person\'s wrongdoing.', discuss:null },
+{ type:'plot', q:'By the end of Act 2 Scene 1, what two pieces of intelligence does Polonius have about Hamlet that he plans to bring to Claudius?', answer:'1) Ophelia\'s report of Hamlet\'s disturbing visit to her room. 2) His own theory that Hamlet is mad from rejected love — which Polonius intends to use to propose the eavesdropping scheme.', discuss:null },
+{ type:'vocab', q:'Match these five words to their modern meanings: methinks / anon / ere / forsooth / hither.', answer:'"methinks" = I think. "anon" = soon / right away. "ere" = before. "forsooth" = truly, indeed. "hither" = here, to this place.', discuss:null },
+{ type:'disc', q:'Laertes, Polonius, and Claudius all try to control Ophelia in Act 1. What do their different methods of control reveal about each man\'s character?', answer:null, discuss:'Think about HOW each one talks to her — commanding, advising, ignoring? What does Ophelia\'s response tell us about her situation?' },
+
+// ── 15 EMOJI DECODER (Multiple Choice) ─────────────────────────────────
+{ type:'emoji', emoji:'👑💀🌿😴☠️➡️👻😱',
+  q:'What moment in Hamlet does this sequence describe?',
+  options:[
+    {letter:'A', text:'The Ghost describes how Claudius murdered him by pouring poison in his ear while he slept in the orchard'},
+    {letter:'B', text:'Hamlet imagines murdering Claudius in his sleep as revenge'},
+    {letter:'C', text:'Gertrude discovers her first husband\'s body in the garden'},
+    {letter:'D', text:'Horatio recounts the legend of Old Hamlet\'s great battles'}
+  ], correct:'A', answer:'A. The crowns (👑), death (💀), garden (🌿), sleeping (😴), poison/death (☠️) lead to the Ghost\'s appearance (👻😱). The Ghost is describing its own murder to Hamlet.', discuss:null },
+
+{ type:'emoji', emoji:'👴🗣️➡️🚢✈️🇫🇷',
+  q:'Who is leaving, who is giving advice, and where are they going?',
+  options:[
+    {letter:'A', text:'Polonius lectures Laertes before Laertes sails back to France'},
+    {letter:'B', text:'Claudius sends Rosencrantz and Guildenstern to England on a secret mission'},
+    {letter:'C', text:'The Ghost warns Hamlet not to follow it beyond Denmark\'s borders'},
+    {letter:'D', text:'Horatio describes how Old Hamlet defeated the King of Norway in battle'}
+  ], correct:'A', answer:'A. The old man (👴) speaking (🗣️) to someone departing (➡️🚢) to France (🇫🇷) — Polonius giving Laertes his famous advice before he leaves in Act 1 Scene 3.', discuss:'Can you recall at least three of Polonius\'s pieces of advice? Which is the most famous?' },
+
+{ type:'emoji', emoji:'🎭🖊️😈👁️🤴',
+  q:'What is Hamlet planning here?',
+  options:[
+    {letter:'A', text:'Hamlet forges a letter to get Rosencrantz and Guildenstern executed'},
+    {letter:'B', text:'Polonius reads Hamlet\'s love letters aloud to the king'},
+    {letter:'C', text:'Hamlet adds lines to the players\' script to catch Claudius\'s guilt in his reaction'},
+    {letter:'D', text:'Claudius drafts a secret order for Hamlet\'s arrest'}
+  ], correct:'C', answer:'C. Theatre (🎭), writing/editing (🖊️), evil/trap (😈), watching (👁️), king (🤴) — Hamlet\'s plan to rewrite the play to mirror his father\'s murder and watch Claudius\'s face.', discuss:'Why does Hamlet need this "proof" when the Ghost already told him everything?' },
+
+{ type:'emoji', emoji:'👩‍🦳💍⚰️➡️👑😈 (2 months later)',
+  q:'What does this emoji sequence summarise?',
+  options:[
+    {letter:'A', text:'Gertrude mourns her husband\'s death before eventually accepting Claudius\'s marriage proposal'},
+    {letter:'B', text:'Ophelia is promised in marriage to Hamlet, then forbidden from seeing him'},
+    {letter:'C', text:'The Ghost\'s widow remarries a foreign king, leading to war with Denmark'},
+    {letter:'D', text:'Gertrude remarries Claudius shockingly soon after King Hamlet\'s death — this is what disgusts Hamlet'}
+  ], correct:'D', answer:'D. A woman (👩‍🦳), ring/marriage (💍), death/coffin (⚰️), then quickly (➡️) crown (👑) and devilish new king (😈). This is the hasty remarriage that opens Hamlet\'s first soliloquy with disgust.', discuss:'Hamlet says the funeral meats "coldly furnish forth the marriage tables." What does this image tell you about how he feels?' },
+
+{ type:'emoji', emoji:'👻🗡️⚔️🌅 "Speak! I\'ll go no further."',
+  q:'What is happening in this scene?',
+  options:[
+    {letter:'A', text:'Hamlet threatens the Ghost with his sword before it can speak to him'},
+    {letter:'B', text:'The Ghost challenges Hamlet to a duel at sunrise to prove its identity'},
+    {letter:'C', text:'Horatio and the guards try to stop the Ghost from leaving as dawn approaches — Horatio speaks to it'},
+    {letter:'D', text:'Marcellus tries to prevent Hamlet from following the Ghost onto the battlements'}
+  ], correct:'C', answer:'C. The Ghost (👻), weapons drawn (🗡️⚔️), and dawn breaking (🌅) — on the battlements, Horatio calls out to the Ghost before it disappears at sunrise in Act 1 Scene 1.', discuss:'Why does the Ghost refuse to speak to Horatio and the guards, but speaks at length to Hamlet?' },
+
+{ type:'emoji', emoji:'🤴😡➡️💌📖➡️🤦 "This is the very ecstasy of love."',
+  q:'Whose letter is being read, and who is reading it to whom?',
+  options:[
+    {letter:'A', text:'Polonius reads Hamlet\'s love letter to Ophelia aloud to Claudius and Gertrude'},
+    {letter:'B', text:'Claudius reads Hamlet\'s threatening note aloud to his council'},
+    {letter:'C', text:'Horatio reads the Ghost\'s dying confession to the court'},
+    {letter:'D', text:'Gertrude reads Hamlet\'s diary to Polonius as evidence of his madness'}
+  ], correct:'A', answer:'A. Polonius reads Hamlet\'s embarrassing love letter to Ophelia aloud to the King and Queen, then declares it proof that Hamlet is mad from love. "This is the very ecstasy of love" is Polonius\'s verdict.', discuss:'How do you think Ophelia feels about her private letters being read aloud to the king and queen?' },
+
+{ type:'emoji', emoji:'😤🙅‍♀️💌 + 👴 orders ➡️ 💔🤪',
+  q:'What chain of events does this describe?',
+  options:[
+    {letter:'A', text:'Ophelia rejects Hamlet\'s advances on her own, causing him to go mad with grief'},
+    {letter:'B', text:'Gertrude forbids Ophelia from marrying Hamlet, breaking both their hearts'},
+    {letter:'C', text:'Laertes warns Ophelia against Hamlet, and she agrees to stop writing to him'},
+    {letter:'D', text:'Polonius orders Ophelia to reject Hamlet\'s letters and visits, which Polonius believes drives Hamlet mad'}
+  ], correct:'D', answer:'D. Ophelia refusing (🙅‍♀️), Hamlet\'s letters (💌), an older authority figure ordering it (👴 orders), leading to heartbreak and madness (💔🤪). Polonius\'s theory — which he\'s completely convinced of.', discuss:'Is Polonius\'s theory plausible? What evidence does he have? What does he ignore?' },
+
+{ type:'emoji', emoji:'🏰❄️🌙👥👻😱 "Who\'s there?"',
+  q:'What scene does this open?',
+  options:[
+    {letter:'A', text:'Hamlet encounters the Ghost alone on the ramparts at midnight'},
+    {letter:'B', text:'Horatio arrives at Elsinore and is greeted suspiciously by the night watch'},
+    {letter:'C', text:'The very opening scene of Hamlet — guards on the cold battlements spot the Ghost for the first time'},
+    {letter:'D', text:'Claudius hosts a midnight banquet and the Ghost appears in the great hall'}
+  ], correct:'C', answer:'C. Castle (🏰), cold (❄️), night (🌙), multiple figures (👥), Ghost (👻), shock (😱) — and "Who\'s there?" is literally the opening line of the entire play. The guards on the battlements in Act 1 Scene 1.', discuss:'Why does Shakespeare open the play on a dark, cold battlements scene with confused guards rather than a grand royal entrance?' },
+
+{ type:'emoji', emoji:'🤴👂🌿💧☠️ (sleeping) + 👑 stolen',
+  q:'What crime is being depicted?',
+  options:[
+    {letter:'A', text:'Hamlet poisons Claudius\'s wine goblet during the state banquet'},
+    {letter:'B', text:'A player king is poisoned in the ear during the court performance'},
+    {letter:'C', text:'Old Fortinbras is killed by King Hamlet in single combat, losing his lands'},
+    {letter:'D', text:'Claudius pours poison into King Hamlet\'s ear while he sleeps in the garden, then steals the throne'}
+  ], correct:'D', answer:'D. King (🤴), ear (👂), garden (🌿), liquid poison (💧), death (☠️), crown stolen (👑) — the murder the Ghost describes to Hamlet. Claudius\'s original crime that drives the entire plot.', discuss:'The Ghost describes this murder in vivid physical detail. Why might Shakespeare have chosen to make it so specific and graphic?' },
+
+{ type:'emoji', emoji:'🎭👥➡️🏰🎪 "The play\'s the thing..."',
+  q:'What is Hamlet\'s realisation here?',
+  options:[
+    {letter:'A', text:'Hamlet realises he can use the arriving players to stage a re-enactment of his father\'s murder to test Claudius\'s guilt'},
+    {letter:'B', text:'Hamlet decides theatre is a better career than revenge'},
+    {letter:'C', text:'Hamlet asks the players to stage a distraction so he can search Claudius\'s private chambers'},
+    {letter:'D', text:'Hamlet recognises the players from a previous performance and is moved to tears by their skill'}
+  ], correct:'A', answer:'A. Players arriving (🎭👥➡️🏰), a performance staged (🎪), and the famous quote — Hamlet\'s plan to use the play as a "mousetrap" to catch Claudius\'s guilt in his reaction.', discuss:'Complete the quote: "The play\'s the thing wherein I\'ll catch the ______ of the king." What does that word tell you about what Hamlet hopes to see?' },
+
+{ type:'emoji', emoji:'🪖⚔️🌍 vs 🤴💀 = ⚠️👻',
+  q:'What backstory does this emoji sequence describe?',
+  options:[
+    {letter:'A', text:'Denmark is currently at war with Norway — the armies are preparing to clash'},
+    {letter:'B', text:'Claudius leads Denmark\'s army against a Norwegian invasion while Hamlet mourns'},
+    {letter:'C', text:'Old King Hamlet defeated Old Fortinbras in single combat, killing him and winning his lands — now young Fortinbras wants them back, and the Ghost walks'},
+    {letter:'D', text:'The Ghost is the spirit of a Norwegian king killed unjustly by Denmark'}
+  ], correct:'C', answer:'C. Armour/warrior (🪖⚔️), two kingdoms clashing (🌍 vs 🤴💀), leading to danger and the Ghost (⚠️👻). Horatio explains this backstory in Act 1 Scene 1 — it\'s why Denmark is on military alert.', discuss:'How does the Fortinbras subplot mirror Hamlet\'s own situation? Think about fathers, revenge, and action.' },
+
+{ type:'emoji', emoji:'🧔🚶➡️🏠🚪👁️😶💨',
+  q:'Whose visit to whose room does this describe?',
+  options:[
+    {letter:'A', text:'The Ghost enters Hamlet\'s bedroom to give him further instructions'},
+    {letter:'B', text:'Polonius secretly watches Hamlet through a door as Hamlet reads alone'},
+    {letter:'C', text:'Horatio visits Hamlet\'s chambers to warn him about R&G\'s true purpose'},
+    {letter:'D', text:'Hamlet visits Ophelia\'s room, stares at her in silence, and leaves without speaking'}
+  ], correct:'D', answer:'D. A man (🧔) walking to a house/room (🚶➡️🏠🚪), staring (👁️), silence (😶), then leaving (💨) — Ophelia\'s account of Hamlet\'s disturbing visit in Act 2 Scene 1, which she reports to Polonius.', discuss:'Polonius concludes Hamlet is lovesick. What other explanations could there be for Hamlet\'s behaviour during this visit?' },
+
+{ type:'emoji', emoji:'🎭😭😭😭 (fictional character) vs 😤 (real tragedy, real father) = 🤦 "O, what a rogue..."',
+  q:'Why is Hamlet disgusted with himself here?',
+  options:[
+    {letter:'A', text:'Hamlet watches a player weep convincingly for a fictional character and is ashamed that he — with a real murdered father — has done nothing'},
+    {letter:'B', text:'Hamlet watches a comedian make the court laugh, and wishes he could be carefree like that'},
+    {letter:'C', text:'Hamlet is embarrassed that his own performance of madness isn\'t convincing enough'},
+    {letter:'D', text:'Hamlet realises the players know he\'s faking his grief and are mocking him through their performance'}
+  ], correct:'A', answer:'A. An actor (🎭) weeping passionately (😭😭😭) over fiction vs Hamlet\'s own real tragedy (😤) leading to his self-disgust (🤦) — the "O, what a rogue and peasant slave am I!" soliloquy.', discuss:'Is Hamlet being fair to himself? Or is he using the actor comparison as a way of beating himself up to avoid actually acting?' },
+
+{ type:'emoji', emoji:'🐍👑 + 💀🌿 = 🤴😈👑',
+  q:'What does this metaphor from the Ghost mean?',
+  options:[
+    {letter:'A', text:'Denmark is a corrupt kingdom where snakes and poison symbolise political betrayal'},
+    {letter:'B', text:'Hamlet must kill Claudius like Saint George slew the dragon'},
+    {letter:'C', text:'"The serpent that did sting thy father\'s life now wears his crown" — Claudius, who killed Old Hamlet, is now king'},
+    {letter:'D', text:'The Ghost warns that a second murderer, not Claudius, is hiding in the court'}
+  ], correct:'C', answer:'C. Snake (🐍) + crown (👑), plus death in the garden (💀🌿), equals the evil new king (🤴😈👑). The Ghost\'s exact metaphor: the serpent who stung Old Hamlet now wears the crown — Claudius.', discuss:'Why does Shakespeare use a "serpent" specifically? What other famous story involving a serpent, a garden, and a fall might an Elizabethan audience have thought of?' },
+
+{ type:'emoji', emoji:'🤝👬 ✉️📬 ➡️ 🏰🕵️',
+  q:'Who are these two people, and what are they being asked to do?',
+  options:[
+    {letter:'A', text:'Horatio and Marcellus are asked to keep the Ghost\'s appearance secret from the court'},
+    {letter:'B', text:'Two ambassadors are sent to Norway to negotiate with young Fortinbras'},
+    {letter:'C', text:'Laertes and Horatio are recruited by Polonius to watch over Hamlet in secret'},
+    {letter:'D', text:'Rosencrantz and Guildenstern receive a letter summoning them to Elsinore to spy on Hamlet'}
+  ], correct:'D', answer:'D. Two friends (🤝👬), a letter summoning them (✉️📬), arriving at the castle as spies (🏰🕵️) — Claudius\'s recruitment of Rosencrantz and Guildenstern to spy on Hamlet, revealed at the start of Act 2.', discuss:'R&G accept immediately. Does this make them villains, or are they just naive? What would you have done in their position?' },
+
+// ── 12 TRANSLATION CHALLENGE ────────────────────────────────────────────
+{ type:'trans',
+  line:'"To thine own self be true, and it must follow, as the night the day, thou canst not then be false to any man."',
+  speaker:'Polonius to Laertes, Act 1 Scene 3',
+  styles:[
+    {letter:'A', label:'Gen Z', text:'"periodt, just be authentic, bestie, and fr you literally can\'t be a snake to anyone else 💅"'},
+    {letter:'B', label:'Corporate Speak', text:'"We encourage you to leverage your core personal brand identity, ensuring downstream relationship integrity across all stakeholder touchpoints going forward."'},
+    {letter:'C', label:'Toddler Logic', text:'"Be you! Because if you\'re you, then you\'re you, and then everyone knows you\'re you, and that\'s good."'},
+    {letter:'D', label:'Mark Twain', text:'"A man who stays honest with his own soul will find, sure as winter follows harvest, he ain\'t got it in him to cheat his neighbour neither."'}
+  ], correct:'D', answer:'D — Mark Twain. Option A captures the vibe but misses the logical "if A then B" structure. B has the right professional tone but adds corporate gibberish Polonius never implies. C is adorably circular but loses the moral weight. Twain\'s version preserves the logic (be true to yourself → you can\'t be false to others) and the natural, homespun wisdom that Polonius is going for.', discuss:null },
+
+{ type:'trans',
+  line:'"Neither a borrower nor a lender be; for loan oft loses both itself and friend, and borrowing dulls the edge of husbandry."',
+  speaker:'Polonius to Laertes, Act 1 Scene 3',
+  styles:[
+    {letter:'A', label:'Pirate', text:'"Ye\'ll not borrow nor lend a doubloon, ye hear? For coin lent be coin drowned, and the friend with it — and a man who borrows grows too soft to manage his own treasure, arrr."'},
+    {letter:'B', label:'Grandparent Text', text:'"DONT BORROW $$ OR LEND IT. Grandma learned hard way. Ur aunt still owes me from 1987. Also are u eating?? 😘😘"'},
+    {letter:'C', label:'80s Slang', text:'"Dude, don\'t lend anyone your totally awesome stuff. Like, seriously, it\'s a total bogus scene when you lose both your rad gear AND your best bud, ya know? Stay gnarly."'},
+    {letter:'D', label:'Toddler Logic', text:'"Don\'t give your toys away AND don\'t borrow toys. Because then your toys are gone. And also the other toys aren\'t yours. Toys are hard."'}
+  ], correct:'A', answer:'A — Pirate. B is funny but loses the financial reasoning. C gets the "losing a friend" part but misses "dulls the edge of husbandry" (weakens your self-sufficiency). D is adorable but too simplistic. The Pirate version accurately captures all three elements: don\'t lend (money drowns), don\'t borrow (it weakens your discipline), and friendship is at stake.', discuss:'Do you think this is still good financial advice today? When might lending money to a friend actually be the right thing to do?' },
+
+{ type:'trans',
+  line:'"Give every man thy ear, but few thy voice; take each man\'s censure, but reserve thy judgment."',
+  speaker:'Polonius to Laertes, Act 1 Scene 3',
+  styles:[
+    {letter:'A', label:'Corporate Speak', text:'"Ensure 360-degree input collection across all human resources while strategically gatekeeping your verbal output and suspending reactive evaluation metrics."'},
+    {letter:'B', label:'Gen Z', text:'"listen to everyone no cap but don\'t just be out here giving your opinion to literally anyone, and like, don\'t be so quick to judge fr 👂🤐"'},
+    {letter:'C', label:'Mark Twain', text:'"A wise man keeps his ears wide open and his mouth mostly shut, and he don\'t hand out his verdict on folks till he\'s heard the full story."'},
+    {letter:'D', label:'Toddler Logic', text:'"Listen to everybody! But only talk to some people. Because talking is a lot and listening is also a lot but you can do both if you try very hard."'}
+  ], correct:'C', answer:'C — Mark Twain. A\'s corporate version is hilariously wrong in tone and adds concepts Polonius never mentions. B captures it well but loses the "reserve judgment" nuance. D gets the listening/talking ratio right but loses "censure" (criticism/opinions) entirely. Twain preserves: (1) listen widely, (2) speak selectively, and (3) withhold judgment until you know the full picture.', discuss:null },
+
+{ type:'trans',
+  line:'"This above all: to thine own self be true."',
+  speaker:'Polonius to Laertes, Act 1 Scene 3',
+  styles:[
+    {letter:'A', label:'Toddler Logic', text:'"Be yourself! Because you\'re the most you. Other people are them, but you\'re you. So be that."'},
+    {letter:'B', label:'80s Slang', text:'"Like, way rad advice dude — just be totally yourself, like, to the max! Don\'t be a poser, be gnarly!"'},
+    {letter:'C', label:'Grandparent Text', text:'"MOST IMPORTANT: Just be yourself honey!! Everyone else is taken lol. Did u get my voicemail??? Call ur mother 📞"'},
+    {letter:'D', label:'Pirate', text:'"Above all the seven seas and every treasure map: stay true to yerself, ye scallywag, and ye\'ll navigate any storm life sends yer way, arrr."'}
+  ], correct:'C', answer:'C — Grandparent Text. This is a trick! "Everyone else is taken" is actually attributed to Oscar Wilde — but the Grandparent version DOES correctly convey the essential meaning (be yourself above everything else) while hilariously also doing exactly what Polonius does: sandwiching profound advice between mundane parental nagging. A, B, and D capture "be yourself" but none adds the "above all / most important" emphasis that makes it Polonius\'s final, most important word.', discuss:'Polonius says "above ALL" — meaning this is his number one piece of advice. Do you think it\'s genuinely the most important thing on his list? Or is something else more important?' },
+
+{ type:'trans',
+  line:'"Beware of entrance to a quarrel; but being in, bear\'t that the opposed may beware of thee."',
+  speaker:'Polonius to Laertes, Act 1 Scene 3',
+  styles:[
+    {letter:'A', label:'Gen Z', text:'"don\'t start beef, but if someone brings it to you, make sure they KNOW not to try that again 😤💯"'},
+    {letter:'B', label:'Mark Twain', text:'"A prudent man steers clear of trouble like a riverboat avoids the shallows — but if trouble finds him, he\'d best make the other fellow wish it hadn\'t."'},
+    {letter:'C', label:'Corporate Speak', text:'"Minimise engagement in adversarial stakeholder scenarios, but should escalation occur, ensure your competitive positioning remains strategically dominant throughout the resolution process."'},
+    {letter:'D', label:'Toddler Logic', text:'"Don\'t fight! Fighting is bad. But if you\'re already fighting, then... win? I think? Mummy says don\'t fight though."'}
+  ], correct:'B', answer:'B — Mark Twain. A is actually very accurate too, but loses the elegant two-part structure. C gets the "avoid / dominate" logic right but wraps it in meaningless jargon. D is perfect toddler reasoning but loses the deliberate strategic quality. Twain\'s version preserves both the caution AND the specific outcome: make the opponent regret starting it.', discuss:'Is this a contradiction — avoid fights, but if you\'re in one, make sure you\'re feared? Or does that actually make sense as a coherent strategy?' },
+
+{ type:'trans',
+  line:'"And these few precepts in thy memory look thou character."',
+  speaker:'Polonius to Laertes, Act 1 Scene 3',
+  styles:[
+    {letter:'A', label:'Pirate', text:'"And these few nuggets of wisdom — carve \'em into yer very soul like a name carved into the hull of yer ship, ye hear me?"'},
+    {letter:'B', label:'Grandparent Text', text:'"Remember ALL THIS!! I wrote it down 4 u. Did u read it?? Read it again just 2 b safe. Love grandpa 💕💕💕"'},
+    {letter:'C', label:'Toddler Logic', text:'"Remember the things I said! With your brain! All of them! Okay? Okay. Don\'t forget. Remember? Yes."'},
+    {letter:'D', label:'Gen Z', text:'"and bestie please actually REMEMBER all this, like, sear it into your brain cells, no cap 🧠✨"'}
+  ], correct:'A', answer:'A — Pirate. "Character" here means to engrave or inscribe — not just to remember, but to carve these lessons permanently into yourself. The Pirate version is the only one that captures this engraving/permanence metaphor with "carve \'em into yer very soul." B and D just say "remember." C is hilariously redundant. The Pirate nails the intensity of the instruction.', discuss:null },
+
+{ type:'trans',
+  line:'"Something is rotten in the state of Denmark."',
+  speaker:'Marcellus, Act 1 Scene 4',
+  styles:[
+    {letter:'A', label:'80s Slang', text:'"Dude, something is totally bogus going down in this whole gnarly kingdom, like, it\'s a total bummer situation all around, for sure."'},
+    {letter:'B', label:'Corporate Speak', text:'"There appear to be significant systemic integrity issues impacting the operational functionality of Denmark\'s governance infrastructure at this time."'},
+    {letter:'C', label:'Grandparent Text', text:'"Something is WRONG in Denmark. Very wrong. Not sure what but it doesn\'t feel right. Maybe call the police?? 😟 Also r u warm enough"'},
+    {letter:'D', label:'Mark Twain', text:'"I tell you, friend, when a whole kingdom starts smelling like last week\'s fish, it ain\'t just the fish that\'s the problem — it\'s who\'s been letting it sit."'}
+  ], correct:'D', answer:'D — Mark Twain. This is the trickiest one! A, B, and C all just translate "something is wrong" — but Twain\'s version captures what Marcellus actually implies: it\'s not just that something is wrong, but that someone has ALLOWED it to go wrong, and the rot goes all the way through. The line implies systemic corruption, not just a single bad event. Only Twain\'s "who\'s been letting it sit" gestures at that.', discuss:'Who do you think Marcellus is really pointing at when he says this? Is he thinking of the Ghost, Claudius, or something bigger?' },
+
+{ type:'trans',
+  line:'"Frailty, thy name is woman!"',
+  speaker:'Hamlet, Act 1 Scene 2 (first soliloquy)',
+  styles:[
+    {letter:'A', label:'Toddler Logic', text:'"Women are breakable. Like my crayon that broke. It was my favourite crayon. I\'m sad about the crayon. And also this."'},
+    {letter:'B', label:'Gen Z', text:'"omg women are literally SO weak honestly, no offence but like, facts 💀 (note: this is Hamlet being misogynistic, not a vibe we endorse)"'},
+    {letter:'C', label:'Pirate', text:'"Weakness itself — aye, that be a woman\'s calling card, if ye be asking old Hamlet\'s boy, bitter as bilge water and twice as unfair!"'},
+    {letter:'D', label:'Corporate Speak', text:'"If we were to define fragility as a concept, the feminine demographic would represent the most statistically significant embodiment of that particular metric at this juncture."'}
+  ], correct:'C', answer:'C — Pirate. This is the most interpretively demanding card. The line is not just "women are weak" — it\'s Hamlet\'s bitter, emotional outburst directed at his MOTHER specifically, full of grief, betrayal, and anger at her quick remarriage. The Pirate version is the only one that preserves that emotional bitterness ("bitter as bilge water") and the unfairness he feels. B is accurate but adds a modern caveat; A is too innocent; D is just clinical.', discuss:'Is Hamlet being fair? Who is he really angry at — his mother, all women, or Claudius? What does this line reveal about his emotional state after his father\'s death?' },
+
+{ type:'trans',
+  line:'"But soft! methinks I scent the morning air."',
+  speaker:'The Ghost, Act 1 Scene 5',
+  styles:[
+    {letter:'A', label:'Grandparent Text', text:'"OH WAIT. I think its almost morning?? Gotta go. Talk later. Love u. Dont 4get what I said abt ur uncle 😤"'},
+    {letter:'B', label:'80s Slang', text:'"Whoa dude, hold up — I\'m like, totally sensing some radical morning vibes happening right now, for sure."'},
+    {letter:'C', label:'Toddler Logic', text:'"Shh shh shh. I smell morning. Morning smells like morning. I have to go now because of the morning smell."'},
+    {letter:'D', label:'Mark Twain', text:'"Hold your horses now — I can smell daybreak coming on the air, and a ghost\'s business don\'t keep well past sunrise, if you take my meaning."'}
+  ], correct:'D', answer:'D — Mark Twain. "But soft!" means "wait / stop / quiet" — it\'s the Ghost pausing urgently. "Methinks I scent the morning air" means it can sense dawn coming, which forces it to leave. Twain\'s version captures BOTH the urgency of pausing AND the reason (ghosts can\'t linger past dawn). A is charming but loses the urgency. B loses "methinks" (I sense/perceive). C gets the smell but makes it weirdly innocent. Twain\'s "don\'t keep well past sunrise" is a perfect equivalent.', discuss:'Why does Shakespeare make ghosts disappear at dawn? What does daylight represent versus darkness in this play?' },
+
+{ type:'trans',
+  line:'"O that this too, too solid flesh would melt, thaw, and resolve itself into a dew!"',
+  speaker:'Hamlet, Act 1 Scene 2 (first soliloquy)',
+  styles:[
+    {letter:'A', label:'Gen Z', text:'"bro i literally wish i could just like... dissolve?? evaporate?? cease to exist?? idk man everything is just too much rn 💀"'},
+    {letter:'B', label:'Corporate Speak', text:'"I find myself wishing my physical form could undergo a process of gradual liquefaction and vapourisation, thereby resolving my current operational challenges."'},
+    {letter:'C', label:'Pirate', text:'"Arr, I wish this cursed flesh o\' mine would melt away like sea-foam on hot sand, and leave nothing behind but the salt of the tide!"'},
+    {letter:'D', label:'Toddler Logic', text:'"I want to turn into water. Like ice cream in the sun. Then I would be puddle. Puddles don\'t have feelings. I want to be a puddle."'}
+  ], correct:'A', answer:'A — Gen Z. This is another genuine trick. Hamlet is expressing a wish to simply stop existing — to dissolve away. This is not the same as wanting to die (which he can\'t pursue because of his religious beliefs about suicide). Gen Z\'s "cease to exist," "evaporate," "too much rn" perfectly captures the emotional exhaustion, the passive wish for oblivion, and the overwhelming feeling. D is surprisingly insightful (puddles don\'t have feelings!) but loses the desperation. C is poetic but wrong register. B is hilariously clinical.', discuss:'Hamlet wishes he could melt but stops short of wishing for death. Why? What does he say later in this soliloquy about why he can\'t just end things?' },
+
+{ type:'trans',
+  line:'"The lady doth protest too much, methinks."',
+  speaker:'Gertrude, watching the play-within-the-play (Act 3 — but let\'s work with the language itself)',
+  styles:[
+    {letter:'A', label:'Toddler Logic', text:'"The lady is saying TOO MANY THINGS. When you say too many things it means maybe the things aren\'t true? Like when I say I didn\'t eat the cookie and I say it LOTS."'},
+    {letter:'B', label:'80s Slang', text:'"Like, that lady is TOTALLY overreacting, she\'s being so bogus about it, like chill out, gag me with a spoon, it\'s like she\'s covering something up, fer sure."'},
+    {letter:'C', label:'Gen Z', text:'"she is so loudly NOT doing the thing that it\'s basically confirming she\'s doing the thing, this is giving major guilty energy periodt 👀"'},
+    {letter:'D', label:'Mark Twain', text:'"I reckon when a body swears that loud and that often that she\'ll do a thing, she\'s doing more convincing of herself than anyone else in the room."'}
+  ], correct:'D', answer:'D — Mark Twain. CRITICAL LANGUAGE NOTE: "protest" in Shakespeare means to SWEAR/VOW, not to complain. The Player Queen is making extravagant promises about loving her husband. Gertrude means she\'s making too many vows — and the irony is that Gertrude herself remarried quickly! Twain\'s version is the only one that captures "swearing too much" (convincing herself) rather than "complaining" or "objecting." A accidentally gets closest with the cookie innocence, but it\'s about lying, not vowing. C and B read "protest" as modern complaint.', discuss:'Why is it ironic that GERTRUDE says this line specifically? What has she done that makes this comment cut both ways?' },
+
+{ type:'trans',
+  line:'"There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy."',
+  speaker:'Hamlet, Act 1 Scene 5',
+  styles:[
+    {letter:'A', label:'Pirate', text:'"There be more wonders in the vast ocean of existence, old friend, than any landlubber\'s book of learning has ever charted on its maps, arrr."'},
+    {letter:'B', label:'Grandparent Text', text:'"Horatio there is more to life than BOOKS and SCHOOL. I saw a ghost!!! With my own eyes!!! Science doesn\'t know everything!!! 👻 Love uncle hamlet"'},
+    {letter:'C', label:'Corporate Speak', text:'"Our current knowledge management frameworks are insufficient to encompass the full spectrum of metaphysical phenomena operating within our environment at this time, Horatio."'},
+    {letter:'D', label:'Toddler Logic', text:'"Horatio. HORATIO. There are SO MANY things. More things than you know about. WAY more. In the sky AND on the ground. You don\'t know all the things. Nobody does."'}
+  ], correct:'A', answer:'A — Pirate. Hamlet is telling Horatio that rational philosophy cannot explain everything — specifically the Ghost they just witnessed. The Pirate version is the only one that preserves the grandeur of the claim (vast ocean of existence) AND the specific target (your "landlubber\'s books" = Horatio\'s rational philosophy). B is accurate and funny but loses the poetic scope. C is technically correct but strips out all the wonder. D gets the "more things than you know" right but loses the contrast with formal knowledge.', discuss:'Hamlet says this right after seeing his father\'s ghost. Is he telling Horatio to accept the supernatural — or is he really telling himself something too?' },
+
+// ── 18 VOCAB-IN-CONTEXT (Taboo words applied to Hamlet Acts 1-2.1) ──────
+{ type:'vocab', q:'RANCOR: The Ghost\'s feelings toward Claudius are full of rancor. What specific grievances fuel this rancor — list at least three things Claudius took from him.', answer:'Claudius took: (1) his life, (2) his crown/throne, (3) his wife Gertrude, (4) his chance to repent before dying ("cut off even in the blossoms of my sin"). The Ghost\'s rancor is therefore personal, political, and spiritual all at once.', discuss:'Does the Ghost seem more angry, more sorrowful, or more urgent in how it speaks to Hamlet? Does the emotion change?' },
+
+{ type:'vocab', q:'DIABOLIC: In what sense could Claudius\'s actions be described as diabolic — and why does Hamlet worry that the Ghost itself might be diabolic?', answer:'Claudius is diabolic in that he committed murder through deception, from a position of family trust, during a peaceful moment (the orchard). Hamlet worries the Ghost may be a devil ("the devil hath power to assume a pleasing shape") exploiting his grief to manipulate him into damning his own soul by murdering an innocent man.', discuss:null },
+
+{ type:'vocab', q:'EXHORT: Polonius exhorts Laertes extensively before he leaves for France. Which of Polonius\'s pieces of advice feels most like a genuine exhortation (urgent urging) versus which feels more like a warning or a rule?', answer:'"To thine own self be true" feels most like genuine exhortation — it\'s his final, most emphatic word. Rules include the borrowing/lending prohibition. Warnings include "beware of entrance to a quarrel." The distinction reveals that Polonius mixes fatherly love with legalistic instruction.', discuss:null },
+
+{ type:'vocab', q:'CHIDE: Laertes chides Ophelia about Hamlet before he leaves. Is his tone more protective or more controlling? Use a specific line or paraphrase to support your answer.', answer:'Laertes warns Ophelia that Hamlet\'s affections are temporary — "a violet in the youth of primy nature." He calls her "best safety" to distrust Hamlet\'s vows. The tone blurs protection ("I fear") and control ("keep you in the rear of your affection"). Shakespeare makes it deliberately ambiguous — loving and patronising at the same time.', discuss:'Ophelia pushes back on Laertes slightly — she tells him not to be a hypocrite. What does this reveal about her character?' },
+
+{ type:'vocab', q:'SORDID: Hamlet finds his mother\'s remarriage sordid. What specifically disgusts him — is it the fact of remarriage, the speed, the choice of partner, or all three?', answer:'All three, but in escalating order: (1) Speed — "within a month!" he says repeatedly. (2) The person — marrying his father\'s brother is incestuous by Elizabethan standards. (3) The contrast with his father — Claudius is "no more like my father than I to Hercules." The sordidness is layered.', discuss:'Is Hamlet\'s disgust reasonable, or is he being unfair to Gertrude? What might Gertrude\'s own perspective be?' },
+
+{ type:'vocab', q:'PRESUMPTUOUS: In what way is Claudius\'s behaviour as king presumptuous? And is Polonius\'s behaviour toward Hamlet ever presumptuous — or does his social role give him the right?', answer:'Claudius is presumptuous in assuming the throne without the election process (Denmark has an elected monarchy), taking his brother\'s wife, and pretending authority over Hamlet\'s grief. Polonius as Lord Chamberlain has social rank to advise the king, but becomes presumptuous when he assumes he can decode Hamlet\'s psychology with certainty ("I will find where truth is hid").', discuss:null },
+
+{ type:'vocab', q:'DECORUM: Claudius lectures Hamlet about decorum in grief in Act 1 Scene 2. What does Claudius say is "unmanly grief" — and why is this hypocritical given what we learn in Act 1 Scene 5?', answer:'Claudius says prolonged mourning is "unmanly," goes against "nature," and shows "a will most incorrect to heaven." The devastating hypocrisy: Claudius murdered the very man Hamlet mourns, meaning he\'s scolding Hamlet for grieving someone Claudius killed. Claudius is policing "decorum" while embodying moral corruption.', discuss:'Does knowing Claudius is guilty change how you read his "kind" speech to Hamlet at the start of the play? Re-read it with that knowledge.' },
+
+{ type:'vocab', q:'FOIBLE: Every character in Acts 1-2.1 has a foible — a small but telling weakness. What is Polonius\'s most obvious foible, and how does Shakespeare show it?', answer:'Polonius\'s foible is his inability to be brief despite claiming he can ("brevity is the soul of wit" — said in an extremely long speech). His other foible is excessive certainty — he\'s always convinced he\'s right, which makes him dangerously overconfident in his reading of Hamlet. Shakespeare shows both through the comedy of his meandering speeches.', discuss:'What would you say is Hamlet\'s foible at this point in the play? What about Horatio\'s?' },
+
+{ type:'vocab', q:'REPUGNANT: What does Hamlet find most repugnant about Claudius — is it the murder, the marriage, or the performance of normality?', answer:'All three, but arguably the performance of normality is most repugnant: Claudius smiles, makes speeches about love and unity, calls Hamlet "son," and lectures him on grief — all while having murdered the very man he replaced. Hamlet\'s first soliloquy ("that one may smile, and smile, and be a villain") suggests that the mask of decency on top of rottenness is what he finds most intolerable.', discuss:null },
+
+{ type:'vocab', q:'EXACERBATE: Polonius\'s instructions to Ophelia exacerbate Hamlet\'s situation without Polonius realising it. Explain the chain of cause and effect.', answer:'Polonius orders Ophelia to reject Hamlet. Ophelia obeys and returns his letters. Hamlet — already grieving his father, disgusted by his mother\'s remarriage, and burdened with the Ghost\'s secret — now faces rejection from the one person he loved. Polonius\'s well-meaning "protection" of his daughter accidentally removes Hamlet\'s last emotional anchor, arguably pushing him closer to genuine instability.', discuss:'Is Polonius responsible for any of what happens to Hamlet? Or is he just doing his job as a protective father?' },
+
+{ type:'vocab', q:'TENUOUS: Hamlet\'s evidence against Claudius is tenuous at best at the end of Act 2 Scene 1. What does he actually KNOW versus what he only suspects or has been told?', answer:'Hamlet KNOWS: the Ghost appeared and said specific things. He SUSPECTS: the Ghost told the truth. He has been TOLD: Claudius murdered his father with poison. He has NO INDEPENDENT EVIDENCE of any of this. The word of a ghost — which might be a devil — is legally and morally tenuous. This is why the play-within-a-play matters: Hamlet needs real-world confirmation.', discuss:'At what point would YOU have enough evidence to act? Is Hamlet being cautious or cowardly?' },
+
+{ type:'vocab', q:'DEPRIVE: The Ghost tells Hamlet he was deprived of more than just his life. List everything the Ghost says Claudius\'s murder deprived him of.', answer:'Claudius deprived Old Hamlet of: (1) his life, (2) his throne/crown, (3) his wife, (4) the chance to confess sins and receive last rites ("Unhouseled, disappointed, unaneled"), (5) his reputation — people think he died of a snakebite. The last two are arguably the most devastating: he died unshriven and is now being remembered falsely.', discuss:'Which of these deprivations do you think the Ghost cares about most? What does the order in which he mentions them suggest?' },
+
+{ type:'vocab', q:'MAGNANIMOUS: Is Horatio magnanimous — and is that actually a virtue in the world of Hamlet, or does it put him at a disadvantage?', answer:'Horatio is magnanimous in the classic sense: generous of spirit, loyal without self-interest, willing to help without reward. In the court of Elsinore — where everyone operates through self-interest, political calculation, and deception — Horatio\'s magnanimity makes him Hamlet\'s only trustworthy ally. But it also means he\'s politically powerless, which is perhaps why Hamlet confides in him rather than acting with him.', discuss:'Name one character who seems magnanimous but probably isn\'t. What gives them away?' },
+
+{ type:'vocab', q:'RECRIMINATION: There are no open recriminations between Hamlet and Gertrude in Acts 1-2.1 — but the potential for them crackles underneath every scene they share. Where do you feel that tension most strongly?', answer:'Most strongly in Act 1 Scene 2, when Claudius and Gertrude both lecture Hamlet about grief in public. Hamlet cannot voice his real accusation (he doesn\'t yet know about the murder), so his anger comes out sideways — "Frailty, thy name is woman!" in his soliloquy. The withheld recrimination creates dramatic irony: we know more than Gertrude does about why Hamlet is really angry.', discuss:'If Hamlet could say ONE thing to Gertrude in Act 1 Scene 2 — the true thing he\'s thinking — what would it be?' },
+
+{ type:'vocab', q:'DERIDE: Hamlet effectively derided by Polonius — and Polonius doesn\'t even know he\'s doing it. How does Polonius\'s certainty that he understands Hamlet become a form of unintentional mockery?', answer:'Polonius reduces Hamlet\'s complex grief, moral crisis, and existential burden to a simple diagnosis: lovesickness. By explaining everything away with "this is the very ecstasy of love," Polonius accidentally makes Hamlet seem ridiculous — a lovelorn teenager rather than a man grappling with murder, mortality, and betrayal. The derison is unintentional but total.', discuss:'How does Hamlet respond when he later encounters Polonius directly? Does he get his own back?' },
+
+{ type:'vocab', q:'INNOCUOUS: The Ghost\'s appearance on the battlements seems almost innocuous to Horatio at first — he dismisses it as a "fantasy." Why is the Ghost\'s seeming innocuousness before it speaks actually dramatically important?', answer:'If the Ghost immediately inspired absolute terror and dread, there\'d be no dramatic question about whether to engage with it. By initially seeming like a silent, almost dignified figure — walking slowly, dressed in armour, not speaking — Shakespeare creates space for doubt: is it really a ghost? Is it dangerous? Its apparent innocuousness makes the horror more gradual and the audience\'s uncertainty more sustained.', discuss:'At what exact moment does the Ghost stop seeming innocuous? Is it the first time it speaks, or earlier?' },
+
+{ type:'vocab', q:'FACILITATE: Horatio facilitates nearly every important scene in Act 1. Choose two moments where his role is to enable or smooth the way for something crucial — and consider what would happen without him.', answer:'(1) He facilitates Hamlet\'s encounter with the Ghost — without Horatio, Hamlet would never have known about it. (2) He facilitates our understanding of the political backstory (Fortinbras, Old Hamlet\'s battles) in Act 1 Scene 1. Without Horatio: Hamlet might never meet the Ghost, and the audience would lack crucial context. Horatio is the necessary conduit between the audience and the play\'s central mystery.', discuss:'Horatio is often called the most "normal" or reliable character in the play. Is "reliability" actually a heroic quality here, or is it just functional?' },
+
+{ type:'vocab', q:'ORTHODOX: Which character in Acts 1-2.1 is most orthodox — most conventional and bound by rules — and how does that orthodoxy create conflict with Hamlet?', answer:'Polonius is most orthodox: he follows the rules of court hierarchy, paternal authority, political loyalty to the crown, and conventional wisdom about behaviour (his list of precepts). His orthodoxy conflicts with Hamlet because Hamlet is dealing with a fundamentally unorthodox situation — a murdered father, a guilty king, a ghostly visitation — that no conventional rulebook addresses. Polonius keeps applying standard solutions to a non-standard problem.', discuss:'Is being orthodox a strength or a weakness for Polonius? Does it ever help him?' },
+
+{ type:'vocab', q:'EXTRICATE: By the end of Act 2 Scene 1, Hamlet is deeply trapped. Identify THREE things trapping him, and explain why each one makes it hard for him to extricate himself.', answer:'(1) The Ghost\'s command — he must act, but can\'t be sure the Ghost is trustworthy. (2) Claudius\'s power — the king controls the court, the guards, and Hamlet\'s freedom of movement. (3) His own nature — he intellectualises rather than acts, and his own self-doubt (the "rogue and peasant slave" speech) traps him inside his own head. Each trap reinforces the others: doubt feeds inaction, inaction feeds guilt, guilt feeds doubt.', discuss:'Which of these three traps do YOU think is hardest to escape? Is it a circumstantial trap, a political trap, or a psychological one?' },
+
+// ── 15 CHALLENGING MULTIPLE CHOICE ─────────────────────────────────────
+{ type:'mc', q:'Hamlet\'s first soliloquy ("O that this too, too solid flesh") reveals his feelings about his mother\'s remarriage. What is the MOST precise reason he finds it unbearable?',
+  options:[
+    {letter:'A', text:'He believes Gertrude never loved his father and married Claudius for political convenience'},
+    {letter:'B', text:'He finds it incestuous by the moral standards of the time — marrying a dead husband\'s brother was considered a form of incest'},
+    {letter:'C', text:'He is jealous of Claudius and wants his mother\'s attention for himself'},
+    {letter:'D', text:'He believes Gertrude knows about the murder and is covering it up'}
+  ], correct:'B', answer:'B. Hamlet calls Claudius his mother\'s "incestuous sheets" — in Elizabethan understanding, marrying your brother\'s widow was genuinely considered incestuous (violating Levitical law). This is why he calls it a "most wicked speed" — it\'s not just too fast, it\'s morally transgressive. A is possible but not stated. C is a modern psychoanalytic reading not supported by the text. D — he doesn\'t know about the murder yet in this scene.', discuss:null },
+
+{ type:'mc', q:'Why does Horatio initially refuse to believe in the Ghost before the play begins?',
+  options:[
+    {letter:'A', text:'He is a rationalist scholar from Wittenberg who trusts evidence over superstition'},
+    {letter:'B', text:'He saw the Ghost at a previous time and was told it was an illusion'},
+    {letter:'C', text:'He believes only priests can safely interact with the spirits of the dead'},
+    {letter:'D', text:'He thinks Barnardo and Marcellus are playing a trick on him'}
+  ], correct:'A', answer:'A. Horatio is described as a scholar and has studied at Wittenberg (the same university as Hamlet). He calls it a "fantasy" — a product of imagination rather than reality. His scepticism is rooted in humanist rational inquiry, which makes his eventual terror when he sees the Ghost more dramatically powerful. The contrast between his education and the supernatural reality is deliberate.', discuss:'Does Horatio\'s scepticism make him more or less reliable as a witness once he DOES believe in the Ghost?' },
+
+{ type:'mc', q:'When the Ghost tells Hamlet not to harm Gertrude, what is the MOST likely dramatic reason Shakespeare includes this instruction?',
+  options:[
+    {letter:'A', text:'Shakespeare wants to show the Ghost still loves Gertrude despite everything'},
+    {letter:'B', text:'It creates tension — Hamlet now has to decide what to do about a mother who may be guilty, while his hands are tied'},
+    {letter:'C', text:'It shows the Ghost is morally superior to Hamlet, who would otherwise harm his mother'},
+    {letter:'D', text:'It is simply a plot convenience to keep Gertrude alive for later scenes'}
+  ], correct:'B', answer:'B. The instruction is dramatically essential because it creates a bind: Hamlet must punish Claudius but protect Gertrude — who may or may not be guilty. If Hamlet could harm Gertrude, the play\'s moral complexity collapses. A is plausible but too sentimental for the full explanation. C assumes Hamlet would harm her, which is not established. D is technically true but ignores the deeper craft — Shakespeare never includes things for pure plot convenience.', discuss:null },
+
+{ type:'mc', q:'Polonius sends Reynaldo to France to spy on Laertes before Ophelia\'s report about Hamlet even arrives. What does this reveal about Polonius as a father?',
+  options:[
+    {letter:'A', text:'He trusts Laertes completely but wants to make sure he\'s safe in a foreign country'},
+    {letter:'B', text:'He loves Laertes but is fundamentally incapable of trusting anyone — surveillance is his instinct, even with his own son'},
+    {letter:'C', text:'He suspects Laertes is concealing a secret relationship in France'},
+    {letter:'D', text:'He is following Claudius\'s orders to monitor all members of the court who travel abroad'}
+  ], correct:'B', answer:'B. Polonius\'s instructions to Reynaldo are detailed, cunning, and involve deliberate slander ("Your bait of falsehood takes this carp of truth") — he\'s teaching Reynaldo to lie strategically to catch Laertes in the truth. This is not protective love; it\'s surveillance. The scene reveals that Polonius\'s spying on Hamlet is not an exception but a habit of character. He manages people through information, not trust.', discuss:'If Polonius spies on his own beloved son, how should we read his "fatherly advice" speech to Laertes earlier? Was it genuine or performative?' },
+
+{ type:'mc', q:'When Hamlet says "I am but mad north-north-west; when the wind is southerly, I know a hawk from a handsaw," what is he communicating?',
+  options:[
+    {letter:'A', text:'He is genuinely confused about compass directions due to his mental distress'},
+    {letter:'B', text:'He is secretly telling R&G that his madness is selective and calculated, not total'},
+    {letter:'C', text:'He is making a random nonsensical statement to confuse Polonius'},
+    {letter:'D', text:'He is quoting a proverb about weather that means he will be unpredictable'}
+  ], correct:'B', answer:'B. This is one of Hamlet\'s most revealing self-disclosures. He essentially tells R&G: I\'m only mad in one specific direction (toward a specific purpose) — when conditions are right, I know exactly what I\'m looking at. "A hawk from a handsaw" means he can distinguish things clearly. He\'s warning them that he sees through their mission, while maintaining the cover of seeming mad. It\'s also slightly dangerous honesty — he trusts them enough (or wants to unsettle them enough) to hint at the truth.', discuss:'If R&G understood this line, what would they do with that information? What does it mean that Hamlet says it anyway?' },
+
+{ type:'mc', q:'The Ghost insists it is "doomed for a certain term to walk the night." What does this reveal about the theological framework of the play?',
+  options:[
+    {letter:'A', text:'The Ghost is trapped in hell as punishment for its sins during life'},
+    {letter:'B', text:'The Ghost is in Purgatory, doing penance before it can reach heaven — a Catholic concept that was controversial in Protestant England'},
+    {letter:'C', text:'The Ghost exists outside of Christian belief entirely, in a pre-Christian spirit world'},
+    {letter:'D', text:'Shakespeare deliberately leaves the Ghost\'s afterlife ambiguous to avoid censorship'}
+  ], correct:'B', answer:'B. The Ghost\'s description — walking at night, confined to fire by day, denied heaven until purged — is the Catholic doctrine of Purgatory. This was religiously explosive in Protestant Elizabethan England, where Purgatory was officially denied. Shakespeare sets Hamlet\'s moral crisis inside a Catholic theological framework that his Protestant audience would have found both familiar (from pre-Reformation culture) and controversial. This is part of why Hamlet can\'t simply act on the Ghost\'s word.', discuss:'Does knowing this theological context change how you read Hamlet\'s hesitation? If Purgatory is "real" in the world of the play, what does that mean for Hamlet\'s soul if he kills an innocent man?' },
+
+{ type:'mc', q:'Claudius and Gertrude\'s opening speech in Act 1 Scene 2 is a masterpiece of political management. Which rhetorical strategy does Claudius use MOST effectively?',
+  options:[
+    {letter:'A', text:'He appeals to patriotism, framing the marriage as necessary for Denmark\'s security'},
+    {letter:'B', text:'He uses contradiction — holding two opposites together ("mirth in funeral, dirge in marriage") to normalise something abnormal'},
+    {letter:'C', text:'He threatens anyone who might challenge the succession'},
+    {letter:'D', text:'He focuses exclusively on Hamlet to win over the most dangerous voice of opposition'}
+  ], correct:'B', answer:'B. Claudius\'s speech is brilliant and unsettling precisely because he holds contradictions in balance — grief and joy, funeral and wedding — and presents this as wisdom rather than confusion. By making the contradiction sound reasonable, he normalises the abnormal: a hasty remarriage to a dead brother\'s wife. The court accepts it because Claudius packages impossibilities as if they are inevitable. A is present but secondary. C doesn\'t happen. D — he addresses the whole court first.', discuss:'Re-read Claudius\'s opening speech knowing he\'s a murderer. Which phrases feel most sinister with that knowledge?' },
+
+{ type:'mc', q:'Hamlet\'s treatment of Ophelia in Act 2 Scene 1 (the silent visit) has been interpreted in several ways. Which interpretation is best supported by the text at this stage of the play?',
+  options:[
+    {letter:'A', text:'Hamlet is genuinely mad from grief and doesn\'t know what he\'s doing'},
+    {letter:'B', text:'Hamlet is testing whether Ophelia will remain loyal to him or report his behaviour to her father'},
+    {letter:'C', text:'Hamlet is saying a deliberate goodbye to Ophelia because he knows his revenge mission puts her in danger'},
+    {letter:'D', text:'Hamlet is performing madness specifically for Ophelia as a rehearsal before doing it for the court'}
+  ], correct:'C', answer:'C. The description — taking her by the wrist, studying her face as if memorising it, sighing, releasing her — reads most like a farewell. Hamlet has just received the Ghost\'s command and knows his world is about to change irrevocably. He visits Ophelia not to test her or practice, but to look at her one last time before the mission consumes everything. B is possible but requires more calculation than the scene\'s tenderness suggests. A ignores his deliberateness. D is too strategic for the emotion Ophelia describes.', discuss:'Does knowing this interpretation change how you feel about Hamlet? Does it make him more sympathetic or more troubling?' },
+
+{ type:'mc', q:'Why does Hamlet ask the players to perform "The Murder of Gonzago" specifically — rather than simply confronting Claudius with what the Ghost told him?',
+  options:[
+    {letter:'A', text:'Hamlet doesn\'t believe the Ghost and wants proof before acting'},
+    {letter:'B', text:'Hamlet believes the Ghost but needs to trap Claudius in a public moment of guilt that others can witness'},
+    {letter:'C', text:'Hamlet explicitly worries that the Ghost may be a devil exploiting his grief, so he needs real-world confirmation'},
+    {letter:'D', text:'Both A and C — Hamlet has mixed motivations that he can\'t fully separate himself'}
+  ], correct:'D', answer:'D. This is the most honest answer. Hamlet says explicitly he worries "the spirit that I have seen may be the devil" — that\'s C. But his self-flagellating "rogue and peasant slave" speech also suggests he doesn\'t fully trust his own grief-driven perception — that\'s A. Hamlet has a habit of giving himself multiple reasons for inaction, some of which are genuinely principled and some of which are self-deception. Shakespeare refuses to let us — or Hamlet — know which is which.', discuss:'Is Hamlet\'s caution here wisdom or cowardice? How does YOUR reading of his character affect your answer?' },
+
+{ type:'mc', q:'Marcellus says "Something is rotten in the state of Denmark." Why is it significant that MARCELLUS says this rather than Hamlet or Horatio?',
+  options:[
+    {letter:'A', text:'Marcellus is an ordinary soldier without access to court politics — his instinct that something is wrong makes the corruption feel universally perceptible'},
+    {letter:'B', text:'Shakespeare needed a minor character to say it so the main characters could seem more sophisticated'},
+    {letter:'C', text:'Marcellus is testing Horatio\'s loyalty to the king by saying something potentially treasonous'},
+    {letter:'D', text:'It shows that rumours about Claudius\'s corruption have already spread to the common soldiers'}
+  ], correct:'A', answer:'A. The power of the line comes precisely from who says it. Marcellus has no inside knowledge — he doesn\'t know about the murder, the Ghost\'s accusation, or Hamlet\'s suspicions. Yet his simple soldier\'s instinct picks up that something is fundamentally wrong. This suggests corruption in Elsinore isn\'t hidden — it\'s felt atmospherically by everyone, even those without the facts. B is dismissive and wrong. C is possible but unlikely — the scene doesn\'t support it. D goes further than the text warrants.', discuss:null },
+
+{ type:'mc', q:'In Act 1 Scene 1, Horatio explains the political situation with Norway. Why does Shakespeare include this lengthy backstory about Old Hamlet and Old Fortinbras?',
+  options:[
+    {letter:'A', text:'To establish that Denmark is already under military threat, adding urgency to the Ghost\'s appearance'},
+    {letter:'B', text:'To introduce the Fortinbras subplot as a parallel to Hamlet\'s own situation — a son seeking revenge for a father'},
+    {letter:'C', text:'Both A and B — the backstory serves double duty: immediate plot urgency AND long-term thematic mirroring'},
+    {letter:'D', text:'It is primarily expository — Shakespeare needs to explain who the Ghost is and why it wears armour'}
+  ], correct:'C', answer:'C. The backstory does both things simultaneously: (1) It creates immediate dramatic tension — Denmark is arming itself against young Fortinbras, explaining the military atmosphere of Act 1. (2) It introduces Fortinbras as Hamlet\'s mirror: a young man whose father was killed, who wants to reclaim something lost. Throughout the play, Fortinbras will act while Hamlet hesitates — the contrast is introduced here from the very first scene. D is true but reductive.', discuss:'By the end of Act 2 Scene 1, how many "sons avenging fathers" situations exist in the play? Who else besides Hamlet and Fortinbras fits this pattern?' },
+
+{ type:'mc', q:'Ophelia tells Polonius that Hamlet came to her room "as if he had been loosed out of hell to speak of horrors." Why is this specific simile significant?',
+  options:[
+    {letter:'A', text:'It confirms that Hamlet has genuinely lost his mind from grief and love'},
+    {letter:'B', text:'It foreshadows that Hamlet\'s behaviour will become increasingly infernal as the play progresses'},
+    {letter:'C', text:'Ophelia\'s language inadvertently connects Hamlet to the Ghost\'s world — he HAS just come from a terrifying supernatural encounter that she knows nothing about'},
+    {letter:'D', text:'It shows Ophelia is prone to exaggeration and her account of Hamlet\'s visit may not be accurate'}
+  ], correct:'C', answer:'C. This is the most dramatically ironic answer. Ophelia reaches for "loosed out of hell" because Hamlet looked horror-struck — but the audience knows she\'s accidentally accurate. Hamlet HAS just come from an encounter with a ghost that rose from a purgatorial realm, burdened with terrible secrets. Her innocent simile touches a truth she has no access to. This is Shakespeare\'s dramatic irony at its sharpest — the character\'s metaphor is literally true in ways she can\'t know.', discuss:'Does dramatic irony make you feel sympathy for Ophelia here? What would she think if she knew what Hamlet had actually seen?' },
+
+{ type:'mc', q:'Claudius sends Voltemand and Cornelius to Norway early in the play. What does his handling of the Fortinbras situation reveal about him as a king — separate from his personal crimes?',
+  options:[
+    {letter:'A', text:'He is a weak king who prefers diplomacy to military strength because he lacks courage'},
+    {letter:'B', text:'He is a competent and politically astute ruler who manages external threats efficiently through negotiation'},
+    {letter:'C', text:'He is sending the ambassadors as a distraction to remove political allies from court while he consolidates power'},
+    {letter:'D', text:'He is following Old Hamlet\'s established foreign policy rather than developing his own'}
+  ], correct:'B', answer:'B. The ambassadors succeed — Fortinbras is redirected to Poland. Claudius\'s solution is swift, effective, and bloodless. This is dramatically important because it prevents easy dismissal: Claudius is not just a murderous villain but a genuinely capable king. The play asks a harder question — what do you do when the legitimate political authority is also a murderer? If Claudius were simply incompetent, the choice would be easier. His competence makes the moral situation thornier.', discuss:'Does Claudius being a good king make him more or less guilty in your eyes? Why might Shakespeare have made him effective rather than simply corrupt?' },
+
+{ type:'mc', q:'Hamlet tells Horatio and Marcellus to swear secrecy on his sword. The Ghost\'s voice echoes "Swear!" from beneath. What is the theatrical effect of the Ghost speaking from under the stage?',
+  options:[
+    {letter:'A', text:'It reveals the Ghost is in hell, confirming it may be a devil rather than Hamlet\'s father'},
+    {letter:'B', text:'It creates dark comedy — the Ghost has become almost comically insistent — which releases tension after an intensely frightening scene'},
+    {letter:'C', text:'It confirms the Ghost\'s power extends beyond the visible world'},
+    {letter:'D', text:'All of the above — Shakespeare uses it simultaneously for comedy, theology, and theatricality'}
+  ], correct:'D', answer:'D. The "old mole" scene is a masterclass in tonal complexity. The Ghost under the stage IS theatrically under the earth — where devils and hell-fire were traditionally located in medieval drama (the "trap" in the stage floor). This raises genuine theological doubt (A). But Hamlet calling it "old mole" and "worthy pioneer" is unmistakably comic — the terrifying Ghost has become a nagging voice underfoot (B). And it absolutely demonstrates the Ghost\'s supernatural range (C). Shakespeare does all three at once without contradiction.', discuss:'How does the sudden shift in tone — from terror to near-comedy — affect your trust in the Ghost? Is that the point?' },
+
+// ── 12 DRAWING CHALLENGES ────────────────────────────────────────────────
+{ type:'draw', prompt:'Draw the Ghost of King Hamlet using only five shapes. No armour details — just five shapes that suggest who and what it is. When time\'s up, can your group identify it?', hint:'Think about what makes it recognisably a ghost AND a king. What two ideas do you need to convey?', seconds:60 },
+{ type:'draw', prompt:'Draw Polonius giving advice using only stick figures and speech bubbles. The speech bubble must be at least twice the size of Polonius himself.', hint:'What does that size difference SAY about Polonius without using any words?', seconds:75 },
+{ type:'draw', prompt:'The battlements at midnight. Draw the scene using only silhouettes and one light source. You have 90 seconds.', hint:'Who\'s there? What creates the single light source? What is in the background?', seconds:90 },
+{ type:'draw', prompt:'Draw Hamlet\'s face in his first soliloquy — the moment just after Claudius and Gertrude leave the stage and he\'s finally alone. Capture the feeling without any words or labels.', hint:'He can\'t cry in public. He can\'t speak his real thoughts. What does THAT face look like?', seconds:60 },
+{ type:'draw', prompt:'Draw the Ghost\'s murder scene — the moment Claudius pours poison into the sleeping king\'s ear — using only three colours. No outlines. Just colour blocking.', hint:'Which three colours do you choose and WHY? Your colour choices are the argument.', seconds:90 },
+{ type:'draw', prompt:'Draw Ophelia at the moment Hamlet silently stares at her, sighs, and then leaves without speaking. Draw BOTH their expressions simultaneously.', hint:'One person is confused and scared. The other is saying goodbye without words. How do you show that difference?', seconds:75 },
+{ type:'draw', prompt:'Draw Elsinore castle as a physical metaphor for the court\'s hidden corruption. The outside must look grand. The inside must show something wrong. 90 seconds.', hint:'Architecture can be a lie. How do you make stone and walls tell a moral story?', seconds:90 },
+{ type:'draw', prompt:'Draw Polonius and Laertes saying goodbye — but make Polonius look like he\'s ACTUALLY the one who doesn\'t want to let go, even though he\'s the one giving the speech.', hint:'Body language tells the real story that the words don\'t.', seconds:60 },
+{ type:'draw', prompt:'Draw the Ghost using only diagonal lines. Every line must be diagonal. The figure should still be recognisable. 60 seconds.', hint:'Diagonal lines suggest instability, urgency, wrongness. Is that appropriate for the Ghost?', seconds:60 },
+{ type:'draw', prompt:'Draw Claudius and Gertrude on the throne — but make it clear through the image (not labels) that ONE of them is genuinely at ease and ONE is not.', hint:'Who sits easily in power, and who sits next to it? Posture, position, and gaze do the work.', seconds:75 },
+{ type:'draw', prompt:'Draw Hamlet and Horatio on the battlements just BEFORE the Ghost appears. Neither of them is frightened yet. Draw the calm before the storm.', hint:'What does normal look like just before everything changes? That contrast is the point.', seconds:60 },
+{ type:'draw', prompt:'Draw what "something is rotten in the state of Denmark" would look like as a single image — no text, no words, just a visual metaphor. 90 seconds. Explain your image when time\'s up.', hint:'What does rot look like? How does a kingdom show it? What\'s visible on the surface and what\'s underneath?', seconds:90 }
+
+]; // end CARDS
+
+// ══════════════════════════════════════════════════════
+// BADGE LABELS
+// ══════════════════════════════════════════════════════
+const BADGE_MAP = {
+    plot:  ['plot',  'Plot & Characters'],
+    vocab: ['vocab', 'Language & Vocab'],
+    disc:  ['disc',  'Discussion'],
+    mc:    ['mc',    'Multiple Choice'],
+    emoji: ['emoji', 'Emoji Decoder'],
+    trans: ['trans', 'Translation Challenge'],
+    draw:  ['draw',  '✏️ Draw It!']
+};
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+const STORAGE_KEY = 'hamlet_hot_seat_v3';
+let state = null;
+let drawTimerInterval = null;
+
+function loadState() {
+    try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch(e){}
+    return null;
+}
+function saveState(s) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(e){} }
+function clearState() { try { localStorage.removeItem(STORAGE_KEY); } catch(e){} }
+
+function init() {
+    const saved = loadState();
+    if (saved && saved.order && saved.currentIndex >= 0) {
+        state = saved;
+        if (state.currentIndex > 0) {
+            document.getElementById('resumeNotice').classList.remove('hidden');
+            document.getElementById('resumeCount').textContent = `${state.currentIndex} card${state.currentIndex !== 1 ? 's' : ''} already covered`;
+            document.getElementById('startBtn').textContent = 'Continue →';
+        }
+    }
+}
+
+// ══════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════
+function startGame() {
+    if (!state) {
+        const order = CARDS.map((_,i)=>i);
+        for (let i = order.length-1; i>0; i--) {
+            const j = Math.floor(Math.random()*(i+1));
+            [order[i],order[j]] = [order[j],order[i]];
+        }
+        state = { order, currentIndex:0, revealed:false, playedOpen:{}, mcAnswered:{} };
+        saveState(state);
+    }
+    document.getElementById('landingScreen').style.display = 'none';
+    if (state.currentIndex >= CARDS.length) { showFinish(); return; }
+    document.getElementById('gameScreen').style.display = 'block';
+    renderGame();
+}
+
+function goHome() {
+    stopDrawTimer();
+    document.getElementById('gameScreen').style.display = 'none';
+    document.getElementById('finishScreen').style.display = 'none';
+    document.getElementById('landingScreen').style.display = 'block';
+    if (state && state.currentIndex > 0) {
+        document.getElementById('resumeNotice').classList.remove('hidden');
+        document.getElementById('resumeCount').textContent = `${state.currentIndex} card${state.currentIndex !== 1 ? 's' : ''} already covered`;
+        document.getElementById('startBtn').textContent = 'Continue →';
+    }
+}
+
+function confirmReset() {
+    if (confirm('Reset all progress and start fresh?')) {
+        clearState(); state = null;
+        document.getElementById('resumeNotice').classList.add('hidden');
+        document.getElementById('startBtn').textContent = 'Draw the First Card';
+    }
+}
+
+// ══════════════════════════════════════════════════════
+// RENDER GAME
+// ══════════════════════════════════════════════════════
+function renderGame() {
+    stopDrawTimer();
+    const total = CARDS.length;
+    const ci    = state.currentIndex;
+    const card  = CARDS[state.order[ci]];
+
+    document.getElementById('progressText').textContent = `Card ${ci+1} of ${total}`;
+    document.getElementById('progressFill').style.width = `${((ci+1)/total)*100}%`;
+
+    const bm = BADGE_MAP[card.type];
+    const badge = document.getElementById('activeBadge');
+    badge.className = 'card-badge ' + bm[0];
+    badge.textContent = bm[1];
+    document.getElementById('activeCount').textContent = `#${ci+1} of ${total}`;
+
+    // Build card content
+    const content = document.getElementById('cardContent');
+    content.innerHTML = '';
+
+    if (card.type === 'mc') {
+        renderMCCard(card, ci, content);
+    } else if (card.type === 'emoji') {
+        renderEmojiCard(card, ci, content);
+    } else if (card.type === 'trans') {
+        renderTransCard(card, content);
+    } else if (card.type === 'draw') {
+        renderDrawCard(card, content);
+    } else {
+        // plot / vocab / disc
+        const qDiv = document.createElement('div');
+        qDiv.className = 'card-question-text';
+        qDiv.textContent = card.q;
+        content.appendChild(qDiv);
+    }
+
+    // Controls & answer reveal
+    const revealBtn = document.getElementById('revealBtn');
+    const nextBtn   = document.getElementById('nextBtn');
+    const revealDiv = document.getElementById('answerReveal');
+
+    // Hide reveal for pure disc and draw
+    const hideReveal = (card.type === 'disc' && !card.answer) || card.type === 'draw';
+    revealBtn.style.display = hideReveal ? 'none' : '';
+
+    // MC & emoji: reveal btn hidden — handled by option clicks
+    if (card.type === 'mc' || card.type === 'emoji') {
+        revealBtn.style.display = 'none';
+    }
+
+    if (state.revealed) {
+        showAnswerContent(card);
+        revealDiv.classList.add('visible');
+        revealBtn.disabled = true;
+    } else {
+        revealDiv.classList.remove('visible');
+        revealBtn.disabled = false;
+    }
+
+    nextBtn.disabled = false;
+    document.getElementById('stackShadow').style.opacity = (total - 1 - ci) > 0 ? '1' : '0.3';
+    renderPlayedCards();
+}
+
+// ── MC ──
+function renderMCCard(card, ci, container) {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'card-question-text';
+    qDiv.textContent = card.q;
+    container.appendChild(qDiv);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'mc-options';
+
+    const answered = state.mcAnswered && state.mcAnswered[ci];
+
+    card.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'mc-option';
+        if (answered) {
+            if (opt.letter === card.correct) btn.classList.add('correct');
+            else if (opt.letter === answered && answered !== card.correct) btn.classList.add('wrong');
+            btn.disabled = true;
+        }
+        btn.innerHTML = `<span class="mc-letter">${opt.letter})</span> ${opt.text}`;
+        btn.onclick = () => answerMC(ci, opt.letter, card);
+        optsDiv.appendChild(btn);
+    });
+    container.appendChild(optsDiv);
+}
+
+function answerMC(ci, chosen, card) {
+    if (!state.mcAnswered) state.mcAnswered = {};
+    state.mcAnswered[ci] = chosen;
+    state.revealed = true;
+    saveState(state);
+    renderGame();
+    showAnswerContent(card);
+    document.getElementById('answerReveal').classList.add('visible');
+}
+
+// ── EMOJI ──
+function renderEmojiCard(card, ci, container) {
+    const emojiDiv = document.createElement('div');
+    emojiDiv.className = 'emoji-display';
+    emojiDiv.textContent = card.emoji;
+    container.appendChild(emojiDiv);
+
+    const qDiv = document.createElement('div');
+    qDiv.className = 'card-question-text';
+    qDiv.style.paddingTop = '4px';
+    qDiv.textContent = card.q;
+    container.appendChild(qDiv);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'mc-options';
+    const answered = state.mcAnswered && state.mcAnswered[ci];
+
+    card.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'mc-option';
+        if (answered) {
+            if (opt.letter === card.correct) btn.classList.add('correct');
+            else if (opt.letter === answered && answered !== card.correct) btn.classList.add('wrong');
+            btn.disabled = true;
+        }
+        btn.innerHTML = `<span class="mc-letter">${opt.letter})</span> ${opt.text}`;
+        btn.onclick = () => answerMC(ci, opt.letter, card);
+        optsDiv.appendChild(btn);
+    });
+    container.appendChild(optsDiv);
+}
+
+// ── TRANSLATION ──
+function renderTransCard(card, container) {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'card-question-text';
+    qDiv.innerHTML = `<em style="font-size:0.95em;color:var(--ink-faded);">${card.speaker}</em><br><br>"${card.line}"<br><br>Which of the following best translates this line's actual meaning?`;
+    container.appendChild(qDiv);
+
+    const stylesBar = document.createElement('div');
+    stylesBar.className = 'trans-styles';
+    card.styles.forEach(s => {
+        const tag = document.createElement('span');
+        tag.className = 'style-tag';
+        tag.textContent = s.label;
+        stylesBar.appendChild(tag);
+    });
+    container.appendChild(stylesBar);
+
+    const ci = state.currentIndex;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'mc-options';
+    const answered = state.mcAnswered && state.mcAnswered[ci];
+
+    card.styles.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'mc-option';
+        if (answered) {
+            if (s.letter === card.correct) btn.classList.add('correct');
+            else if (s.letter === answered && answered !== card.correct) btn.classList.add('wrong');
+            btn.disabled = true;
+        }
+        btn.innerHTML = `<span class="mc-letter">${s.letter})</span><span style="font-style:italic;color:var(--orange-ink);margin-right:6px;">[${s.label}]</span> ${s.text}`;
+        btn.onclick = () => answerMC(ci, s.letter, card);
+        optsDiv.appendChild(btn);
+    });
+    container.appendChild(optsDiv);
+}
+
+// ── DRAW ──
+let drawSecondsLeft = 0;
+let drawVotes = {}; // cardIndex -> chosen player name
+
+function renderDrawCard(card, container) {
+    // Instruction banner
+    const instrDiv = document.createElement('div');
+    instrDiv.style.cssText = 'margin:14px 24px 0;padding:11px 16px;background:rgba(122,58,10,0.07);border-left:3px solid var(--orange-ink);border-radius:0 3px 3px 0;font-size:0.97em;color:var(--ink);line-height:1.6;';
+    instrDiv.innerHTML = '<strong>Everyone who has finished their test:</strong> pick up your whiteboard and marker. Draw in secret — <em>no peeking!</em> When the timer ends, reveal all at once, then vote for your favourite.';
+    container.appendChild(instrDiv);
+
+    // Prompt
+    const qDiv = document.createElement('div');
+    qDiv.className = 'card-question-text';
+    qDiv.textContent = card.prompt;
+    container.appendChild(qDiv);
+
+    // Timer box
+    const box = document.createElement('div');
+    box.className = 'draw-box';
+    box.id = 'drawBox';
+    box.innerHTML = `
+        <div class="draw-phase" id="drawPhaseLabel">Phase 1 of 3 — Draw!</div>
+        <div class="draw-phase-sub" id="drawPhaseSub">Start the timer and draw simultaneously. No peeking at each other's boards.</div>
+        <div class="draw-timer" id="drawTimerDisplay">${formatTime(card.seconds)}</div>
+        <button class="btn-draw-start" id="drawStartBtn" onclick="startDrawTimer(${card.seconds})">▶ Start Drawing Timer</button>
+    `;
+    container.appendChild(box);
+
+    // Hint
+    const hintDiv = document.createElement('div');
+    hintDiv.style.cssText = 'margin:0 24px 14px;padding:10px 16px;background:rgba(180,140,60,0.08);border-left:3px solid var(--gold);font-style:italic;color:var(--ink-faded);font-size:0.97em;border-radius:0 3px 3px 0;';
+    hintDiv.innerHTML = '<strong style="color:var(--ink);font-style:normal;">Hint:</strong> ' + card.hint;
+    container.appendChild(hintDiv);
+
+    // Vote section (hidden until timer ends)
+    const voteSection = document.createElement('div');
+    voteSection.className = 'vote-section';
+    voteSection.id = 'voteSection';
+
+    const ci = state.currentIndex;
+    const alreadyVoted = drawVotes[ci];
+
+    voteSection.innerHTML = `
+        <div class="vote-heading">Phase 3 — Vote for your Favourite</div>
+        <div class="vote-sub">All reveal your whiteboards at the same time. Then vote — you can't vote for yourself! Tap the name of the drawing you liked most.</div>
+        <div class="vote-btns" id="voteBtns">
+            <button class="vote-btn ${alreadyVoted === 'Player 1' ? 'voted' : ''}" onclick="castVote('Player 1', ${ci})">Player 1</button>
+            <button class="vote-btn ${alreadyVoted === 'Player 2' ? 'voted' : ''}" onclick="castVote('Player 2', ${ci})">Player 2</button>
+            <button class="vote-btn ${alreadyVoted === 'Player 3' ? 'voted' : ''}" onclick="castVote('Player 3', ${ci})">Player 3</button>
+        </div>
+        <div class="vote-result ${alreadyVoted ? 'visible' : ''}" id="voteResult">
+            ${alreadyVoted ? '✓ You voted for <strong>' + alreadyVoted + '</strong>. Discuss: what made their drawing work?' : ''}
+        </div>
+    `;
+    container.appendChild(voteSection);
+
+    // If timer already ran on this card, show vote section
+    if (alreadyVoted) {
+        voteSection.classList.add('visible');
+        const phaseLabel = box.querySelector('#drawPhaseLabel');
+        const phaseSub   = box.querySelector('#drawPhaseSub');
+        const startBtn   = box.querySelector('#drawStartBtn');
+        if (phaseLabel) phaseLabel.textContent = 'Drawing done ✓';
+        if (phaseSub)   phaseSub.textContent   = 'Voted. Move on when ready, or draw again below.';
+        if (startBtn)   { startBtn.textContent = '↺ Draw Again'; }
+    }
+}
+
+function castVote(player, ci) {
+    drawVotes[ci] = player;
+    // Update buttons
+    document.querySelectorAll('#voteBtns .vote-btn').forEach(btn => {
+        btn.classList.remove('voted');
+        if (btn.textContent.trim() === player) btn.classList.add('voted');
+    });
+    const result = document.getElementById('voteResult');
+    if (result) {
+        result.innerHTML = '✓ You voted for <strong>' + player + '</strong>. Discuss: what made their drawing capture the idea best?';
+        result.classList.add('visible');
+    }
+}
+
+function startDrawTimer(seconds) {
+    stopDrawTimer();
+    drawSecondsLeft = seconds;
+    const startBtn = document.getElementById('drawStartBtn');
+    if (startBtn) { startBtn.disabled = true; startBtn.textContent = 'Drawing...'; }
+    const phaseLabel = document.getElementById('drawPhaseLabel');
+    const phaseSub   = document.getElementById('drawPhaseSub');
+    if (phaseLabel) phaseLabel.textContent = 'Phase 1 of 3 — Draw!';
+    if (phaseSub)   phaseSub.textContent   = 'Drawing in progress. No peeking!';
+
+    drawTimerInterval = setInterval(() => {
+        drawSecondsLeft--;
+        const el = document.getElementById('drawTimerDisplay');
+        if (el) {
+            el.textContent = formatTime(drawSecondsLeft);
+            if (drawSecondsLeft <= 10) el.style.color = 'var(--red-wax)';
+            else el.style.color = 'var(--red-wax)';
+        }
+        if (drawSecondsLeft <= 0) {
+            stopDrawTimer();
+            if (el) { el.textContent = "⏰ Time's up!"; el.style.fontSize = '1.3em'; }
+            const pl = document.getElementById('drawPhaseLabel');
+            const ps = document.getElementById('drawPhaseSub');
+            const sb = document.getElementById('drawStartBtn');
+            if (pl) pl.textContent = 'Phase 2 — Reveal!';
+            if (ps) ps.textContent = '3... 2... 1... Everyone hold up your whiteboard at the same time!';
+            if (sb) { sb.textContent = '↺ Draw Again'; sb.disabled = false; sb.onclick = () => startDrawTimer(seconds); }
+            // Show vote section
+            const vs = document.getElementById('voteSection');
+            if (vs) vs.classList.add('visible');
+        }
+    }, 1000);
+}
+
+function stopDrawTimer() {
+    if (drawTimerInterval) { clearInterval(drawTimerInterval); drawTimerInterval = null; }
+}
+
+function formatTime(s) {
+    return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+}
+
+// ══════════════════════════════════════════════════════
+// ANSWER REVEAL
+// ══════════════════════════════════════════════════════
+function showAnswerContent(card) {
+    const labelEl  = document.getElementById('answerLabelSm');
+    const bodyEl   = document.getElementById('answerBody');
+    const discBlk  = document.getElementById('discussBlock');
+    const discText = document.getElementById('discussText');
+
+    if (card.answer) {
+        labelEl.textContent = card.type === 'trans' ? 'Why that answer?' : card.type === 'mc' || card.type === 'emoji' ? 'Explanation' : 'Answer';
+        bodyEl.textContent = card.answer;
+    } else if (card.type === 'draw') {
+        labelEl.textContent = 'After drawing…';
+        bodyEl.textContent = 'Share your sketches! Discuss: what choices did each person make and why? There\'s no wrong answer — but there are more interesting ones.';
+    } else {
+        labelEl.textContent = 'Discussion Prompt';
+        bodyEl.textContent = '';
+    }
+
+    if (card.discuss) {
+        discText.textContent = card.discuss;
+        discBlk.classList.remove('hidden');
+    } else {
+        discBlk.classList.add('hidden');
+    }
+}
+
+function revealAnswer() {
+    state.revealed = true;
+    saveState(state);
+    const card = CARDS[state.order[state.currentIndex]];
+    showAnswerContent(card);
+    document.getElementById('answerReveal').classList.add('visible');
+    document.getElementById('revealBtn').disabled = true;
+}
+
+function nextCard() {
+    stopDrawTimer();
+    state.currentIndex++;
+    state.revealed = false;
+    saveState(state);
+    if (state.currentIndex >= CARDS.length) {
+        document.getElementById('gameScreen').style.display = 'none';
+        showFinish();
+        return;
+    }
+    renderGame();
+}
+
+// ══════════════════════════════════════════════════════
+// PLAYED CARDS
+// ══════════════════════════════════════════════════════
+function renderPlayedCards() {
+    const ci   = state.currentIndex;
+    const list = document.getElementById('playedList');
+    const head = document.getElementById('playedHeading');
+    if (ci === 0) { head.textContent = ''; list.innerHTML = ''; return; }
+    head.textContent = `Cards already covered (${ci})`;
+    list.innerHTML = '';
+
+    for (let i = ci-1; i >= 0; i--) {
+        const card   = CARDS[state.order[i]];
+        const isOpen = !!state.playedOpen[i];
+        const bm     = BADGE_MAP[card.type];
+
+        const el = document.createElement('div');
+        el.className = `played-card ${isOpen ? 'open' : ''}`;
+
+        // Summary text for played card
+        let qSummary = card.q || card.prompt || card.line || '';
+        if (qSummary.length > 100) qSummary = qSummary.slice(0,97) + '…';
+        if (card.type === 'emoji') qSummary = card.emoji + '  ' + card.q;
+        if (card.type === 'draw') qSummary = '✏️ ' + card.prompt;
+
+        let bodyInner = '';
+        if (card.answer) bodyInner += `<div class="played-answer">${card.answer}</div>`;
+        else if (card.type === 'draw') bodyInner += `<div class="played-answer" style="font-style:italic;color:var(--ink-faded)">Drawing challenge — share and compare sketches.</div>`;
+        else bodyInner += `<div class="played-answer" style="font-style:italic;color:var(--ink-faded)">Discussion card — no fixed answer.</div>`;
+        if (card.discuss) bodyInner += `<div class="played-discuss">🗣 ${card.discuss}</div>`;
+
+        el.innerHTML = `
+            <div class="played-card-header" onclick="togglePlayed(${i})">
+                <span class="played-badge ${bm[0]}">${bm[1]}</span>
+                <span class="played-q">${qSummary}</span>
+                <span class="played-toggle">▾</span>
+            </div>
+            <div class="played-body">${bodyInner}</div>
+        `;
+        list.appendChild(el);
+    }
+}
+
+function togglePlayed(i) {
+    state.playedOpen[i] = !state.playedOpen[i];
+    saveState(state);
+    renderPlayedCards();
+}
+
+// ══════════════════════════════════════════════════════
+// FINISH
+// ══════════════════════════════════════════════════════
+function showFinish() {
+    document.getElementById('finishScreen').style.display = 'block';
+}
+
+init();
+</script>
+</body>
+</html>
